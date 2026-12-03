@@ -1,0 +1,1719 @@
+\documentclass[preprint,11pt,a4paper,nonatbib]{elsarticle}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,tikz}
+\usepackage{microtype}
+\setlength{\emergencystretch}{1.5em}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{corollary}{Corollary}[section]
+\hypersetup{
+  pdftitle={The Asymptotic Proof of Vu's Conjecture in the Dense Regime},
+  pdfauthor={Zhijun Lu, Chengshuo Qiao, Qirui Ying}
+}
+
+\begin{document}
+\begin{frontmatter}
+\title{\textbf{\Large The Asymptotic Proof of Vu's Conjecture in the Dense Regime}}
+\author[school]{Zhijun Lu\fnref{equal}}
+\author[school]{Chengshuo Qiao\fnref{equal}}
+\author[school]{Qirui Ying\fnref{equal}}
+\address[school]{School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China}
+\fntext[equal]{Zhijun Lu, Chengshuo Qiao and Qirui Ying contributed equally to this work.}
+
+\begin{abstract}
+\indent In 2002, Vu conjectured that, for each fixed small positive $\zeta$, a graph
+$G$ of sufficiently large maximum degree with maximum codegree at most
+$\zeta\Delta(G)$ has list chromatic number at most $(\zeta+o(1))\Delta(G)$.
+A later formulation asks for the same bound for every fixed $\zeta\in(0,1]$.
+In this paper, we prove this conjecture asymptotically in the dense regime.
+More precisely, we establish the bound for every fixed
+$\zeta\in[0.999941,1]$ as $\Delta(G)\to\infty$. To prove this bound, we use
+random hypergraph matchings to construct a partial list coloring. We then
+combine probabilistic methods with color exchanges to complete the coloring.
+
+\end{abstract}
+\begin{keyword}
+List coloring \sep Vu's conjecture \sep codegree
+\end{keyword}
+\end{frontmatter}
+
+\tableofcontents
+\clearpage
+
+\section{Introduction}
+
+\subsection{Preliminaries}
+
+All graphs in this paper are finite, simple and undirected. For a graph $G$
+and a vertex $v$, let $N_G(v)=\{u:uv\in E(G)\}$,
+$N_G[v]=N_G(v)\cup\{v\}$ and $d_G(v)=|N_G(v)|$. Write $\Delta(G)$ for the
+maximum degree. The codegree of distinct vertices $u,v$ is
+$|N_G(u)\cap N_G(v)|$. We write
+$\Delta_2(G)=\max_{\{u,v\}\in\binom{V(G)}2}|N_G(u)\cap N_G(v)|$, with value
+zero when $|V(G)|<2$. For $X\subseteq V(G)$, let $G[X]$ be the induced
+subgraph and put $e_G(X)=|E(G[X])|$ and $d_X(v)=|N_G(v)\cap X|$. We write
+$e_G(X,Y)$ for the number of edges between disjoint sets $X,Y$. The
+complement of $G$ is denoted by $\overline G$. We omit the graph subscript
+when it is clear.
+
+For a positive integer $k$, let $[k]=\{1,\ldots,k\}$. A proper $k$-coloring
+of $G$ is a map $\phi:V(G)\to[k]$ such that $\phi(u)\ne\phi(v)$ for every
+$uv\in E(G)$. The chromatic number $\chi(G)$ is the least $k$ for which
+such a map exists. A list assignment $L$ gives each vertex $v$ a finite
+set of colors $L(v)$. A proper $L$-coloring is a map $\phi$ with
+$\phi(v)\in L(v)$ for all $v$ and $\phi(u)\ne\phi(v)$ for every
+$uv\in E(G)$. The list chromatic number $\chi_\ell(G)$ is the least $k$ for
+which every assignment with $|L(v)|=k$ for all $v$ admits a proper
+$L$-coloring. A partial $L$-coloring has domain contained in $V(G)$ and
+satisfies both conditions on its domain.
+
+A matching in a graph or hypergraph is a set of pairwise disjoint edges.
+The rank of a hypergraph is the maximum size of an edge. The degree of a
+vertex counts edges containing it. The codegree of distinct vertices counts
+edges containing both. We write $\log$ for the natural logarithm. In the
+proofs, $D$ tends to infinity after all other parameters have been fixed.
+Constants in the asymptotic notation may depend on those parameters.
+
+\subsection{Background and Main Results}
+
+A greedy list coloring gives $\chi_\ell(G)\le\Delta(G)+1$. A clique of order
+$\Delta(G)+1$ attains this bound.
+
+In 2002, Vu~\cite{Vu02} asked whether the maximum codegree determines the
+leading term in the list coloring bound when it is a fixed small positive
+proportion of the maximum degree. Such a bound would imply Kahn's asymptotic
+list edge coloring theorem for linear hypergraphs of bounded rank~\cite{Kah96}.
+Bradshaw, Dhawan, Methuku and Wigal~\cite{BDMW25} state the conjecture for all
+fixed positive ratios. We use the equivalent formulation with the actual
+maximum degree.
+
+\begin{conjecture}[\cite{Vu02}]
+For every $\zeta>0$ and $\varepsilon>0$, there is a
+$\Delta_0=\Delta_0(\zeta,\varepsilon)$ such that every graph $G$ with
+$\Delta(G)\ge\Delta_0$ and $\Delta_2(G)\le\zeta\Delta(G)$ satisfies
+$\chi_\ell(G)\le(\zeta+\varepsilon)\Delta(G)$.
+\end{conjecture}
+
+Hurley, de Joannis de Verclos and Kang~\cite{HdJdVK22} obtained a bound in
+terms of the codegree deficit $\sigma=1-\zeta$. For every $\sigma\in[0,1]$
+and $\varepsilon>0$, their result gives a threshold $\Delta_0$ such that
+every graph $G$ with $\Delta(G)\ge\Delta_0$ and
+$\Delta_2(G)\le(1-\sigma)\Delta(G)$ satisfies
+\[
+  \chi(G)\le
+  \left(1-\frac{\sigma}{1+2\sigma}+(2\sigma)^{3/2}+\varepsilon\right)\Delta(G).
+\]
+The saving in the coefficient is $\sigma+o(\sigma)$ as $\sigma$ tends to
+zero, before accounting for $\varepsilon$. For each fixed $\sigma>0$,
+\textbf{Conjecture 1.1} asks for the full saving $\sigma$ up to an arbitrarily
+small error and for arbitrary lists. We obtain this bound for fixed codegree
+ratios in an interval ending at one.
+
+\begin{theorem}\label{thm:main}
+There is an absolute constant $\mu\in(0,1)$ such that for every
+$\zeta\in[\mu,1]$ and $\varepsilon>0$, there is a
+$\Delta_0=\Delta_0(\zeta,\varepsilon)$ with the following property. Every
+graph $G$ with $\Delta(G)\ge\Delta_0$ and $\Delta_2(G)\le\zeta\Delta(G)$
+satisfies $\chi_\ell(G)\le(\zeta+\varepsilon)\Delta(G)$.
+\end{theorem}
+
+Our proof gives $\mu=0.999941$, which we leave unoptimized. The argument
+does not give admissible lower endpoints $\mu$ arbitrarily close to zero.
+
+\section{Overview of the Proof}
+
+We first work with lists of size $k$ in a $D$-regular graph. To finish
+greedily, we want each uncolored vertex $v$ to have more available colors
+than uncolored neighbors. If $v$ has $r$ colored neighbors and they use $j$
+distinct colors from $L(v)$, then $k-j$ colors remain available and $v$ has
+$D-r$ uncolored neighbors. Thus it suffices to save more than $D-k$ colors,
+where the saving $r-j$ counts neighbors colored outside $L(v)$ and
+repeated uses of colors in $L(v)$.
+
+\begin{enumerate}[label=(\roman*)]
+\item In Section 4, we find disjoint dense clusters. For each color, we
+partition the vertices in a cluster that list it into singletons and pairs of
+nonadjacent vertices. Assigning a color to a pair colors two vertices at
+once. The codegree bound keeps the number of classes for each color below
+$k$. We also bound how many colors use a given pair and how many edges run
+from a class to vertices outside its cluster. A block is either a cluster
+or a singleton outside the clusters.
+
+\item In Section 5.1, we choose a random hypergraph matching in each block.
+The matching assigns at most one color to each vertex and uses each color
+on at most one class in a block. We erase classes to resolve conflicts
+between blocks. A second deletion rule bounds how many vertices of a
+cluster can see any given color outside that cluster.
+
+\item In Section 5.2, we count savings at vertices outside the clusters and
+at cluster vertices whose exterior degree exceeds a fixed fraction of $D$.
+We select at most one repetition of each list color and also count
+neighbors colored outside the list. At each of these vertices, the selected
+contributions use disjoint sets of neighbors, so changing one neighbor's
+color destroys at most one contribution.
+
+\item In Sections 5.3 and 5.4, we deal with cluster vertices of small exterior
+degree. We first color those with few colors expected to remain unused in
+their cluster after the initial matching. Some receive an unused color and
+others exchange colors with a colored vertex of the same cluster. We show
+that these choices can be made simultaneously while preserving enough
+savings at the vertices counted in the preceding step. Every vertex still
+uncolored then has more available colors than uncolored neighbors.
+\end{enumerate}
+
+Section 3 gives the regular completion and the probability estimates.
+Section 6 uses the completion to extend the bound from $\mu$ to the full
+interval. Appendix A proves the matching and concentration estimates.
+Appendix B gives the finite arithmetic checks used in the proof.
+
+\section{Probabilistic Tools}
+
+\begin{lemma}\label{lem:completion}
+Let $G$ be a finite simple graph and let $D\ge\Delta(G)$ be an integer.
+There is a finite simple $D$-regular graph $\widehat G$ partitioned into
+induced copies of $G$ such that every cycle of length three or four lies in
+one copy. In particular, $\Delta_2(\widehat G)\le\max\{\Delta_2(G),1\}$.
+Each list assignment on $G$ extends to an assignment on $\widehat G$ by
+giving each copy of a vertex its original list.
+\end{lemma}
+
+\begin{proof}
+Let $h=\sum_{v\in V(G)}(D-d_G(v))$. If $h=0$, take $\widehat G=G$.
+Otherwise assign $D-d_G(v)$ indices to each vertex $v$, using every index
+in $\{0,\ldots,h-1\}$ once. Take an integer $q>2^{h+1}$. Form a bipartite
+graph $B$ on two copies of $\mathbb Z/q\mathbb Z$. For each index $j$, join
+the left vertex $i$ to the right vertex $i+2^j$ for every residue $i$.
+The edges for a fixed $j$ form a perfect matching. The powers of two are
+distinct modulo $q$, so these matchings are disjoint and $B$ is simple.
+
+Two distinct left vertices with two common right neighbors would give two
+different representations of their difference as a nonzero ordered
+difference of powers of two. Each integer difference has absolute value
+less than half the modulus, so equality modulo $q$ gives equality over the
+integers. The sign and the highest power of two dividing the difference
+determine the smaller exponent. The difference then determines the larger
+exponent. Hence $B$ has no cycle of length four.
+
+Take a copy of $G$ at each vertex of $B$. For each edge of the matching
+indexed by $j$, join the two copies of the vertex assigned $j$, one in
+each copy of $G$ at the ends of that edge. Each copy of $v$ gains
+$D-d_G(v)$ neighbors, and every copy of $G$ remains induced. A cycle of
+length at most four using an edge between copies projects to a nonempty
+closed trail in $B$ of length at most four. The projected edges are
+distinct because each edge of $B$ gives one edge between copies. A
+nonempty closed trail contains a cycle, contradicting bipartiteness and
+the absence of four-cycles in $B$.
+
+If two vertices of $\widehat G$ have at least two common neighbors, the two
+vertices and any two of their common neighbors form a four-cycle. Every
+such cycle lies in the unique copy containing the two vertices. Thus their
+codegree is at most $\Delta_2(G)$. All other pairs have codegree at most
+one. Copy the lists to each induced copy of $G$.
+\end{proof}
+
+We use the following probability estimates to control the random choices
+in the coloring procedure.
+
+\begin{lemma}[\cite{McD89}]
+Let $Z_1,\ldots,Z_n$ be independent random variables and let
+$F=\allowbreak f(Z_1,\ldots,Z_n)$ be measurable. Suppose changing only the $i$th
+coordinate of $f$ changes its value by at most $c_i$, where $c_i\ge0$.
+If $\sum_{i=1}^n c_i^2>0$, then, for every $t>0$,
+\[
+  \mathbb P(|F-\mathbb EF|\ge t)
+  \le 2\exp\left(-\frac{2t^2}{\sum_{i=1}^n c_i^2}\right).
+\]
+If all $c_i$ are zero, then $F$ is constant.
+\end{lemma}
+
+\begin{lemma}[\cite{EL75}]
+Let $A_1,\ldots,A_n$ be events with $\mathbb P(A_i)\le p$ for each $i$.
+Suppose each $A_i$ is independent of the $\sigma$-algebra generated by all
+but at most $d$ of the other events, where $d$ is a nonnegative integer.
+If $ep(d+1)\le1$, then $\mathbb P(\bigcap_{i=1}^n\overline{A_i})>0$.
+\end{lemma}
+
+In the applications of \textbf{Lemma 3.3}, each event depends on a polynomial
+number of other events in $D$. The probability of each event is $O(D^{-C})$
+for every fixed $C>0$. We call such a probability superpolynomially small
+in $D$.
+
+\begin{lemma}[\cite{Fre75}]
+Let $(M_i,\mathcal F_i)_{i=0}^n$ be a real martingale. Let $B,V>0$ and put
+$X_i=M_i-M_{i-1}$ for $i\in[n]$. Suppose $|X_i|\le B$ almost surely and
+$\sum_{i=1}^n\mathbb E[X_i^2\mid\mathcal F_{i-1}]\le V$ almost surely.
+Then, for every $t>0$,
+\[
+  \mathbb P(|M_n-M_0|\ge t)
+  \le 2\exp\left(-\frac{t^2}{2(V+Bt)}\right).
+\]
+\end{lemma}
+
+Apply the one-sided martingale inequality of Freedman to $M_i-M_0$ and
+$M_0-M_i$, using the common bound $V$ and relaxing its denominator to
+$2(V+Bt)$.
+
+\begin{lemma}
+Let $Z_1,\ldots,Z_n$ be independent random variables with $0\le Z_i\le b$
+almost surely, where $b>0$. Suppose $\sum_{i=1}^n\mathbb E Z_i\le m$.
+If $t>m>0$, then
+\[
+  \mathbb P\left(\sum_{i=1}^n Z_i\ge t\right)
+  \le \exp\left(-\frac{t\log(\frac{t}{m})-t+m}{b}\right)
+  \le \left(\frac{em}{t}\right)^{t/b}.
+\]
+If $m=0$, every $Z_i$ is zero almost surely.
+\end{lemma}
+
+\begin{proof}
+For $s>0$, convexity gives
+$\mathbb E e^{sZ_i}\le1+\frac{\mathbb E Z_i}{b}(e^{sb}-1)$. By independence
+and $1+x\le e^x$,
+$\mathbb E e^{s\sum_i Z_i}\le\exp(\frac mb(e^{sb}-1))$.
+Markov's inequality with $e^{sb}=\frac tm$ gives the first bound. Dropping
+$-\frac mb$ in its exponent gives the second. If $m=0$, nonnegativity and
+$\sum_i\mathbb E Z_i=0$ imply that each $Z_i=0$ almost surely.
+\end{proof}
+
+\section{Cluster Decomposition and Color Partitions}
+
+Set $w=0.000059$ and $\mu=1-w$. We first work with a $D$-regular graph $G$ of maximum codegree at
+most $K=\lfloor\mu D\rfloor$. Fix $0<e<w$ and a list assignment $L$ with lists of size
+$k=\lceil(\mu+e)D\rceil$. Put $q=\lfloor\frac{k+K}{2}\rfloor$. Since $\mu+e<1$, we have $k\le D$.
+Also $k-K\ge eD$, so $q-K=\lfloor\frac{k-K}{2}\rfloor$ and $k-q=\lceil\frac{k-K}{2}\rceil$ are at
+least $\frac{eD}{2}-1$. We let $D$ tend to infinity with $e$ and the following constants fixed.
+\begin{equation}
+\begin{alignedat}{3}
+a_0&=0.0029,&\qquad T&=0.50325,&\qquad \eta&=0.00755,\\
+F&=1.0133,& U&=2.0175,& H&=2.0442,\\
+E&=0.5034,& P&=2.073,& \delta&=0.000889,\\
+b&=0.11003,& M&=0.81042,& t&=0.00298,\\
+s&=0.1192,& \beta&=0.007501,& h&=0.00412,\\
+u&=0.0861,& \kappa&=0.999,& \gamma&=0.154.
+\end{alignedat}\tag{4.1}
+\end{equation}
+Put $W=\max\{T,E\}=E$, $B=W+b$, and $c_\ast=0.02158$. In particular $k\ge\kappa D$. The decimals in
+the proof represent exact rational numbers. The checks for (4.1) and their consequences are given in
+Appendix~B.
+
+We construct disjoint clusters of small edge boundary. For each cluster and each color, we then
+partition the vertices listing that color into singletons and nonadjacent pairs.
+
+\subsection{Constructing the Clusters}
+
+Write $\partial C=e_G(C,V(G)\setminus C)$ and put $d=\lfloor\frac{a_0D}{2}\rfloor$,
+$a=\frac{2d}{D}$, and $X=1-T$. The floor gives $a_0-\frac{2}{D}<a\le a_0$, so $\kappa a_0\le a$ for
+sufficiently large $D$. A vertex is $d$-dense if its neighborhood has fewer than $dD$ nonedges.
+Since $d\le\frac{a_0D}{2}<\frac{D}{100}$, the dense decomposition of Bamas and Esperet [BE19] gives
+a family of disjoint sets, which we call the old clusters. Every $d$-dense vertex belongs to an old
+cluster. Each old cluster $B$ satisfies
+\[
+(1-4a)D\le |B|\le (1+2a)D,\qquad \partial B\le 4aD^2.
+\]
+Membership in $B$ is equivalent to having at least $\frac{3D}{4}$ neighbors in $B$.
+
+\begin{lemma}
+There are pairwise disjoint clusters $C$ such that
+\[
+(1-Ha)D \le |C|\le (1+Ua)D+1,\qquad \partial C\le FaD^2.
+\]
+A vertex lies in $C$ if and only if it has more than $TD$ neighbors in $C$, and $G[C]$ has diameter
+at most two. Every $d$-dense vertex belongs to a cluster.
+\end{lemma}
+
+\begin{proof}
+For each old cluster $B$ containing a $d$-dense vertex, choose one such vertex $v$ and start with
+$C_0=N[v]$. The subgraph $G[C_0]$ has $D+1$ vertices and $D+e_G(N(v))$ edges. Subtracting twice this
+edge count from $D|C_0|$ gives $\partial C_0=2(\binom{D}{2}-e_G(N(v)))<aD^2$. For the current set
+$C$, put $\Phi(C)=\partial C+(2T-1)D|C|$. Add a vertex outside $C$ with more than $TD$ neighbors in
+$C$, or delete a vertex in $C$ with at most $TD$ neighbors there, until neither move is possible. An
+addition at $x$ changes $\Phi$ by $2(TD-d_C(x))<0$. A deletion changes $\Phi$ by $2(d_C(x)-TD)\le 0$
+and decreases $|C|$. Thus the pair $(\Phi(C),|C|)$ decreases lexicographically, and the process
+terminates with the required degree conditions.
+
+Suppose there is a first step at which at least $\eta D$ vertices of $C_0$ are missing or at least
+$\eta D$ vertices outside $C_0$ are present. Each vertex outside $C_0$ present at this step had more
+than $(T-\eta)D$ neighbors in $C_0$ when last added, since fewer than $\eta D$ other vertices
+outside $C_0$ were present before its addition. Each missing vertex of $C_0$ had at most $(T+\eta)D$
+neighbors in $C_0$ when last deleted, since fewer than $\eta D$ vertices of $C_0$ were already
+missing. Each missing vertex therefore has at least $(X-\eta)D$ neighbors outside $C_0$. Within
+either count the edges charged to different vertices of $C_0$ or to different vertices outside $C_0$
+are distinct. The bound $\partial C_0<aD^2$ then gives
+\[
+|C\setminus C_0|<\frac{aD}{T-\eta}<\eta D,\qquad |C_0\setminus C|<\frac{aD}{X-\eta}<\eta D,
+\]
+contradicting the first step. The same edge counts hold at termination. Since $\frac{1}{T-\eta}<U$
+and $\frac{1}{X-\eta}<H$, they give the claimed order bounds. The decrease of $\Phi$ and
+$F>1+\frac{2T-1}{X-\eta}$ give
+\[
+\partial C\le\partial C_0+(2T-1)D(|C_0|-|C|)<\left(1+\frac{2T-1}{X-\eta}\right)aD^2<FaD^2.
+\]
+
+Let $x$ be any $d$-dense vertex in $B$, and let $rD$ be its degree outside $B$. We have
+$r\le\frac14$. Among the $r(1-r)D^2$ pairs joining a neighbor of $x$ in $B$ to a neighbor of $x$
+outside $B$, fewer than $\frac{aD^2}{2}$ are nonedges, so
+\[
+r(1-r)D^2-\frac{aD^2}{2}\le\partial B\le 4aD^2,\qquad r\le 6a.
+\]
+In particular, $|N[v]\setminus B|\le 6aD$ and the upper bound on $|B|$ gives $|B\setminus N[v]|\le
+8aD$. Hence $|B\triangle C_0|\le14aD$. The bounds on the additions and deletions give $|C_0\triangle
+C|\le(U+H)aD$. Consequently
+\[
+|B\triangle C|\le(14+U+H)aD<19aD,\qquad d_C(x)\ge(1-25a)D>TD.
+\]
+The degree condition at termination puts every $d$-dense vertex $x$ of $B$ in $C$.
+
+The new cluster $C$ has at most $(6+U)aD$ vertices outside its old cluster. For new clusters $C,C'$
+from distinct old clusters, disjointness of the old clusters gives $|C\cap C'|\le JD$, where
+$J=2(6+U)a_0$. Every shared vertex has more than $(T-J)D$ neighbors in $C'\setminus C$. Counting the
+edges to $C'\setminus C$ in $\partial C$ gives $|C\cap C'|\le\frac{Fa_0}{T-J}D<(2T-1)D$. A shared
+vertex would then have more than $2TD-|C\cap C'|>D$ neighbors in $C\cup C'$. Finally, $2T>1+Ua_0$
+implies that the neighborhoods in $C$ of any two vertices of $C$ intersect for sufficiently large
+$D$.
+\end{proof}
+
+Write $S$ for the vertices outside the clusters. Each vertex of $S$, called a sparse vertex, has at
+least $\frac{aD^2}{2}$ nonedges in its neighborhood by Lemma~4.1. Vertices in the clusters are
+dense. For $x\in C$, write $d_{\mathrm{ext}}(x)=|N(x)\setminus C|$, and call $x$ a kernel vertex of
+$C$ if $d_{\mathrm{ext}}(x)\le\delta D$. A block is a cluster or a single sparse vertex.
+
+\subsection{Partitioning the Users of Each Color}
+
+\begin{lemma}
+Let $J$ be a graph on $n\ge4$ vertices with $\Delta_2(J)\le K'$. There is a partition of $V(J)$ into
+singletons and nonadjacent pairs with at most $\max\{K'+2,\lceil\frac{3n}{4}\rceil\}$ classes.
+\end{lemma}
+
+\begin{proof}
+Take a maximum matching in $\overline J$ of size $m$. The matching edges and unmatched vertices give
+$n-m$ classes, so $m\ge\frac n4$ suffices. Suppose $m<\frac n4$. The set $U'$ of unmatched vertices
+has size $r=n-2m>2m$ and is a clique in $J$. For each matching edge, one endpoint has at most one
+neighbor in $U'$ in $\overline J$. Indeed, two endpoints each with at least two such neighbors yield
+a three-edge augmenting path with distinct ends in $U'$. Choose one endpoint with at most one such
+neighbor for each matching edge. A uniform pair from $U'$ fails to have a given chosen endpoint as a
+common neighbor in $J$ with probability at most $\frac2r$. Since $\frac{2m}{r}<1$, some pair has all
+$m$ chosen endpoints as common neighbors. The other $r-2$ vertices of $U'$ are also common
+neighbors. Thus $K'\ge r-2+m=n-m-2$, as required.
+\end{proof}
+
+For each cluster $C$, process the colors in its lists in a fixed order. For a color $c$, call a
+vertex $x\in C$ a $c$-user if $c\in L(x)$, and let $n_c$ count these vertices. If $n_c\le q$, take
+singleton classes. Otherwise start with the graph induced by the $c$-users. Add each nonedge whose
+endpoints were paired for $\lceil D^{\frac14}\rceil$ earlier colors. A vertex lists $k$ colors and
+has at most one partner in each earlier partition. Thus at most $\frac{k}{\lceil
+D^{\frac14}\rceil}=O(D^{\frac34})$ added edges meet it. For any two distinct vertices $x,y$, each
+new common neighbor is incident to an added edge at $x$ or $y$. The augmented graph therefore has
+maximum codegree at most $K+O(D^{\frac34})$. Since $n_c>q$ ensures $n_c\ge4$, the margin
+$q-K=\Omega(D)$ and $\lceil\frac{3|C|}{4}\rceil\le q$ allow us to apply Lemma~4.2. Retain exactly
+$n_c-q$ pairs from the resulting partition and split any remaining pairs into singletons. The number
+of pairs is at most $PaD$ for sufficiently large $D$: indeed $n_c-q\le UaD+wD+O(1)$ and
+$P>U+\frac{w}{\kappa a_0}$.
+
+We next ensure that each class has total exterior degree at most $ED$. Call a vertex of $C$ high if
+its exterior degree exceeds $uD$. Process the pairs of the initial partition in a fixed order and
+modify each pair with a high endpoint once. Keep an endpoint of largest exterior degree $RD$. Choose
+its replacement partner uniformly among the currently unpaired $c$-users nonadjacent to it in the
+augmented graph and of exterior degree at most $\min\{u,E-R\}D$. Release the former partner after
+making the choice. The number of pairs stays constant, and the endpoints of every unprocessed pair
+are still paired, so they cannot be chosen in an earlier replacement. Both vertices of each
+untouched pair have exterior degree at most $uD$, so the total is at most $2uD\le ED$. Each modified
+pair has total exterior degree at most $ED$ by its replacement condition. Every singleton has
+exterior degree at most $XD<ED$.
+
+To count the possible replacements, note that a pair exists only when $n_c>q$, and that
+$q\ge(1-w)D-O(1)$. The retained endpoint has $(1-R)D$ neighbors in $C$. Consequently there are at
+least $(R-w)D-o(D)$ nonneighbors among the $c$-users after excluding the added edges and the
+retained endpoint itself. The degree test excludes at most $\frac{FaD}{\min\{u,E-R\}}$ users by the
+cluster boundary, and at most $2PaD$ users are currently paired. The function
+$R-\frac{Fa_0}{\min\{u,E-R\}}$ is increasing on the part of $[u,X]$ where the denominator is $u$. On
+the remaining part it is concave, with second derivative $-\frac{2Fa_0}{(E-R)^3}$. Its value at the
+transition is at least its value at $u$, so the minimum occurs at $u$ or $X$. Thus every replacement
+has at least $(A_0-o(1))D$ choices, where
+\begin{equation}
+A_0=\min\left\{u-\frac{Fa_0}{u},X-\frac{Fa_0}{E-X}\right\}-2Pa_0-w>0.03988.\tag{4.2}
+\end{equation}
+Record only the resulting pairs for $c$ before processing the next color. The exclusions guarantee
+that each pair is used for at most $\lceil D^{\frac14}\rceil$ colors.
+
+Fix $y\in C$ with $d_{\mathrm{ext}}(y)\le uD$. If $y$ has a high partner after processing a listed
+color $c$, one of the at most $PaD$ replacements for $c$ must have chosen $y$. Under every earlier
+history, including earlier replacements for $c$, the probability of choosing $y$ in one replacement
+is at most $\frac{1}{(A_0-o(1))D}$. Conditional on the previous colors, the probability that $y$ has
+a high partner for $c$ is therefore at most $\frac{Pa_0}{A_0}+o(1)<0.151$. Let $Z_c$ indicate this
+event for a listed color and set $Z_c=0$ for any other color. For each listed color, conditional on
+the full history of earlier colors, the exponential moment of $Z_c$ at $s'>0$ is at most
+$1+0.151(e^{s'}-1)$. Iterate the conditional bounds in the order of all colors. Only the $k$ listed
+colors contribute a factor greater than one. Exponential Markov bounds the probability of
+$\sum_{c\in L(y)} Z_c\ge\gamma k$ by
+\[
+\bigl(e^{-s'\gamma}(1+0.151(e^{s'}-1))\bigr)^k=\exp(-\Omega(D))
+\]
+for sufficiently small fixed $s'>0$, since $\gamma>0.151$. A union bound over the $O(D)$ vertices of
+$C$ gives partitions with fewer than $\gamma k$ high-partner colors at every vertex of exterior
+degree at most $uD$. Fix such partitions in every cluster before selecting the options for the
+partial coloring. In a singleton sparse block, each listed color has one singleton class.
+
+
+\section{The Partial Coloring and Its Completion}
+
+\subsection{The Initial Partial Coloring}
+
+An option consists of a color and one class for that color in a block. The rows of an option are the
+one or two vertices of its class. Associate to each option the hyperedge on its rows and a vertex
+representing its block and color. A matching in this hypergraph uses each row and each color in the
+block at most once. Each row has degree $k$. Each color vertex has degree at most $q$, and the
+codegree of two vertices is $O(D^{\frac14})$ by the pair reuse bound of \textbf{Section~4}.
+\textbf{Figure~1} shows two options for the same color.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node [draw,circle,inner sep=2pt] (u) at (-1.65,1.8) {$u$};
+  \node [draw,circle,inner sep=2pt] (v) at (-0.65,1.8) {$v$};
+  \node [draw,circle,inner sep=2pt] (x) at (1.15,1.8) {$x$};
+  \node [draw,rounded corners=1pt,fill=gray!15,minimum width=0.95cm] (uv) at (-1.15,0.92) {$\{u,v\}$};
+  \node [draw,rounded corners=1pt,fill=gray!15,minimum width=0.95cm] (single) at (1.15,0.92) {$\{x\}$};
+  \node [draw,minimum size=0.47cm] (color) at (0,0) {$c$};
+  \draw (u)--(uv) (v)--(uv) (x)--(single) (uv)--(color) (single)--(color);
+\end{tikzpicture}
+\caption{Two options for color $c$ in one block. Each option uses its class vertices and the same color vertex $c$, so a matching can select at most one.}
+\end{figure}
+
+In each block, independently apply \textbf{Lemma~A.1} with $R=3$ and $b=\frac34$ in the notation of
+that lemma. Choose the common matching constant $A$ so close to one that
+$1-A\le\frac{e\min\{a_0,\delta\}}{10^5}$. For sufficiently large $D$, an option has selection
+probability between $\frac{\kappa}{D}$ and $\frac{1}{\kappa D}$. More precisely, its probability is
+$\frac Ak(1+O(D^{-\frac34}))$. Selections in different blocks are independent. Initially color the
+rows of each selected option with its color. The coloring is proper within each block.
+
+Presample a fair endpoint coin independently on every edge between blocks. For each edge with both
+endpoints initially colored alike, mark the option containing the endpoint chosen by its coin. We
+also mark options to bound how many vertices of a cluster have a neighbor of a given color outside
+it after the erasures. Fix a cluster $C$ and a color $c$. The weight of an option in another block
+at $C$ is the number of edges between its rows and $C$. Among the initially selected options of
+color $c$, order those of weight at least $D^{\frac78}$ at $C$ by decreasing weight, using a fixed
+order to break ties. Mark options from the start of the order until the total weight of its unmarked
+suffix is at most $MD$. All marks are determined from the initial choices and the crossing-edge
+coins. Erase the rows of every marked option. We call an erased option temporary and a selected
+option that remains colored permanent. A row left uncovered by the matching is called a hole.
+
+The expected total weight of selected options of color $c$ of weight less than $D^{\frac78}$ at $C$
+is at most $\frac{Fa_0}{\kappa}D$, by the boundary bound for $C$ and the row--color marginal. Put
+$\nu=1.003Fa_0<t$. Different blocks contribute independently, each with weight at most
+$D^{\frac78}$. Thus \textbf{Lemma~3.5} shows that the total light weight exceeds $tD$ with
+probability at most $\exp(-\Omega(D^{\frac18}))$. We will require the bound at every cluster and
+color. When it holds, for each cluster $C$ and each color, at most $(M+t)D$ vertices of $C$ have a
+permanent neighbor of that color outside $C$.
+
+A pair of options is safe if they belong to different blocks, there is no edge between their rows,
+and their combined weight at each destination cluster, counting only options outside that cluster,
+is at most $BD$. At an exterior cluster a dense option has weight at most $ED$, and a sparse
+singleton has weight at most $TD$ by the cluster membership condition. Thus a single option has
+weight at most $WD$ at any destination.
+
+Fix a safe pair of color $c$ and condition on its selection. At a destination let $xD$ be the sum of
+the weights of the two options, counting only those exterior to the destination. If neither option
+qualifies for the suffix test, the test marks neither. Otherwise, the first specified option in the
+order is fixed by the weights and the tie-breaking order. If the suffix starting there weighs at
+most $MD$, the test marks neither specified option. The specified options contribute at most $xD$ to
+this suffix. Each remaining block contributes at most $xD$, since it selects at most one option of
+color $c$ and every option in the suffix has weight at most the weight of its first option. The
+remaining blocks are independent conditional on the specified selections. The sum of their mean
+weights in the suffix is at most $\nu D$, by the row--color marginals and the boundary bound. The
+same argument applies when we condition on selecting just one specified option.
+
+When $x\ge\frac M4$, Markov's inequality bounds the rejection probability at this destination by
+$\frac{\nu}{M-x}$. The minimum of $x(M-x)$ on $[\frac M4,B]$ occurs at an endpoint. For $0<x<\frac
+M4$, put $z=\frac{3M}{4}$ and apply \textbf{Lemma~3.5} to the normalized suffix weights. The bound
+divided by $x$ is at most $\frac1x(\frac{3\nu}{z})^{\frac zx}$. This expression is increasing up to
+$\frac M4$ since $\frac{3\nu}{z}<\frac13$ and $x<z$. At $\frac M4$ it is smaller than
+$\frac{16\nu}{3M^2}$ by the arithmetic check in \textbf{Appendix~B}. When $x=0$ the rejection
+probability is zero. Thus the bounds for a safe pair and a single option are $\rho_p x$ and
+$\rho_1x$, respectively, where
+\begin{equation}
+\rho_p=\frac{\nu}{\min\{\frac{3M^2}{16},B(M-B)\}},\qquad
+\rho_1=\frac{\nu}{\min\{\frac{3M^2}{16},W(M-W)\}}.
+\tag{5.1}
+\end{equation}
+Summing over destinations bounds the rejection probability by $\rho_p$ times the total exterior
+degree of the pair divided by $D$. The single-option bound uses $\rho_1$.
+
+For a specified selected option of exterior degree $rD$, the physical edge coins mark it with
+probability at most $\frac{r}{2\kappa}$. The union bound with the suffix test gives an erasure
+probability at most $(\frac{1}{2\kappa}+\rho_1)r<0.525r$ for $r>0$, and zero when $r=0$. For a
+kernel row the option's exterior degree is at most $(\delta+u)D$ when its partner has exterior
+degree at most $uD$ or it is a singleton. At most $\gamma k$ colors give this row a partner with
+larger exterior degree, and that partner has exterior degree at most $XD$. Using the more precise
+marginal and summing over the row's list shows that its probability of being selected and erased is
+at most
+\[
+(0.501+\rho_1)\bigl[\delta+u+\gamma(X-u)\bigr]+o(1)<0.082.
+\]
+This bound counts erasure due to either row of a selected pair.
+
+For the concentration estimates, define a graph $J_c$ on the options of each color $c$ before making
+the random selections. Join two options in different blocks if an edge of $G$ joins their rows, or
+if they are both exterior to a cluster and each has weight at least $D^{\frac78}$ there. In the
+second case, both options would enter the same suffix test if selected. An option has $O(D)$
+physical incidences. Its weight is at least $D^{\frac78}$ at $O(D^{\frac18})$ destinations, and each
+destination has $O(D^{\frac98})$ potential heavier options of the given color by the boundary bound.
+Thus $J_c$ has maximum degree $O(D^{\frac54})$. \textbf{Lemma~A.2} therefore applies with
+$\theta=\frac14$ and with the crossing-edge coins. Each test below uses independent choices in
+blocks within a bounded graph distance of its tested vertex or cluster. This follows from the
+diameter bound on clusters and the physical and destination interactions. Each cluster has $O(D)$
+rows and only polynomially many relevant color labels in its vicinity. With $D$ bounding the degree
+of $G$, the tests share random variables with only polynomially many other tests.
+
+
+\subsection{Permanent Color Repetitions}
+
+Fix a vertex $v$ and a color $c\in L(v)$. For the counts in this subsection, add a singleton at
+every vertex whose list omits $c$. We call each member of the resulting partition an atom. Each
+actual atom is the vertex set of one option of color $c$. Added singletons are used only in the
+counts. They are removed when we compare the lists.
+
+Each dense atom has total exterior degree at most $ED$, and each sparse atom has degree $D$. Thus
+each atom has weight at most $WD$ at any exterior cluster by the same bounds as for actual options.
+Call a pair incompatible at a cluster if the cluster is exterior to both atoms and their weights
+there sum to more than $BD$. A pair of atoms is safe when the atoms belong to different blocks, no
+edge joins them, and they are incompatible at no cluster. This extends the definition for actual
+options, since at a cluster containing one atom only the weight of the exterior atom contributes.
+Each atom has at most $A_1D$ partners incompatible at some cluster, where $A_1=\frac{Fa_0}{Wb}$.
+Indeed, if its weight is $xD$ at a cluster witnessing an incompatibility, then $b<x\le W$ and an
+incompatible partner has weight greater than $(B-x)D$. The atoms are disjoint, so the boundary bound
+limits their number to $\frac{FaD}{B-x}$. Since $x(B-x)\ge Wb$ on $[b,W]$ and the weights $x$ sum to
+at most one, the claimed bound follows.
+
+Call a dense singleton light if its exterior degree is at most $bD$. Such an atom has no
+incompatible partner. Put $\ell=\frac{Fa_0}{b}+2Pa_0$ and $g=\ell+3.87a_0$. In each cluster at most
+$\ell D$ rows fail to be light singletons. The cluster boundary bounds the number of rows of
+exterior degree greater than $bD$, and at most $Pa_0D$ pairs contribute two rows each.
+
+A double atom at $v$ has both rows in $N(v)$. It can supply one repetition of $c$ if it is selected
+and permanent. A safe pair of atoms, each meeting $N(v)$, can also supply one repetition if both
+options are selected and remain permanent. For each of these events require that no other initially
+selected option of color $c$ meet $N(v)$. For a fixed $v,c$, at most one such event can occur. For
+each counted pair we choose one vertex of $N(v)$ from each atom to witness its repetition.
+
+Let $\mathcal S$ be the event that the specified actual options are selected, and let $\mathcal U$
+be the event that no further option of color $c$ meeting $N(v)$ is selected. For each block $i$
+outside the specified options' blocks, let $t_iD$ count its vertices in $N(v)$ and $w_iD$ count the
+edges from the specified options to that block. For a safe pair the weight cap gives $w_i\le B$ at a
+cluster. At a sparse singleton, $w_i\le\frac4D\le B$ for sufficiently large $D$, since the pair has
+at most four rows. In all applications below $t_i<\kappa$ for each of the remaining blocks. Given
+$\mathcal S$, the specified options' blocks cannot select another option of color $c$. In each
+remaining block the probability of selecting an option of color $c$ meeting $N(v)$ is at most
+$\frac{t_i}{\kappa}$. Hence $\mathbb P(\mathcal U\mid\mathcal S)\ge\prod_i(1-\frac{t_i}{\kappa})$.
+Given $\mathcal S\cap\mathcal U$, the remaining blocks are independent, and a selection marginal in
+block $i$ is at most its original marginal divided by $1-\frac{t_i}{\kappa}$. Thus the conditional
+mean number of edges from the specified options to selected options of color $c$ is at most
+$\sum_i\frac{w_i}{\kappa-t_i}$. For an initial assignment with $m$ such edges, the probability that
+the coins mark none of the specified options is $2^{-m}$. Convexity gives a lower bound of two to
+the negative of the conditional mean.
+
+Write $\mathcal C$ for the event that the coins mark none of the specified options and $\mathcal M$
+for the event that a suffix test marks at least one of them. The conditional probability of a
+witness is at least
+\[
+\mathbb P(\mathcal U\mid\mathcal S)\mathbb P(\mathcal C\mid \mathcal S\cap\mathcal U)-\mathbb P(\mathcal M\mid\mathcal S).
+\]
+The last term is bounded by (5.1) with selection alone as the conditioning event.
+
+Suppose all remaining blocks contain at most $gD$ neighbors of $v$. Put
+$x=\frac{1}{\kappa-g}<1.0537$, by Appendix~B. Since $\log(1-p)\ge-\frac{p}{1-p}$ for $0\le p<1$ and
+$\sum_it_i\le1$, we have $\mathbb P(\mathcal U\mid\mathcal S)\ge e^{-x}>0.3486$. Given $\mathcal
+S\cap\mathcal U$, the probability that an edge coin at block $i$ marks a specified option is at most
+$\frac{w_i}{2(\kappa-g)}$, by the union bound over its edges. These events are independent across
+blocks, as they use disjoint block choices and coins. For $L\ge0$ and $0<c'<1$, write
+\[
+\Pi(L,c')=(1-c')^m(1-L+mc'),\qquad m=\left\lfloor\frac{L}{c'}\right\rfloor.
+\]
+This is a lower bound on $\prod_i(1-p_i)$ when $0\le p_i\le c'$ and $\sum_ip_i\le L$. Indeed, mass
+may be added up to $L$ by adjoining terms if necessary. By concavity of $\log(1-p)$, moving mass
+between two interior entries until one reaches $0$ or $c'$ can only decrease the product when the
+mass is moved toward the larger entry. At most one interior entry remains. Put $c'=\frac{Bx}{2}$.
+For any safe pair the total exterior degree is at most $2D$. If one atom is dense and the other
+sparse, the degree is at most $(1+E)D$. The respective bounds for their conditional probabilities
+are
+\begin{equation}
+c_{SS}=0.3486\,\Pi(x,c')-2\rho_p,\qquad
+c_{DS}=0.3486\,\Pi\left(\frac{(1+E)x}{2},c'\right)-(1+E)\rho_p.
+\tag{5.2}
+\end{equation}
+For a double atom the expected crossing count in the conditional distribution is at most $Ex<1$. Its
+probability of supplying a witness, conditional on its selection, exceeds
+$\frac{0.3486}{2}-E\rho_1>0.16$.
+
+For a sparse root each block contains at most $TD$ neighbors. Minimizing the product
+$\prod_i(1-\frac{t_i}{\kappa})$ under $\sum_it_i\le1$ gives the lower bound $(1-\frac
+T\kappa)(1-\frac{1-T}{\kappa})>0.2494$, by the same mass transfer. For a light singleton paired with
+another atom, $\sum_iw_i\le1+b$ and $w_i\le B$. For fixed $w_i$ the sum
+$\sum_i\frac{w_i}{\kappa-t_i}$ is convex in the occupancies, so its maximum under $0\le t_i\le T$
+and $\sum_it_i\le1$ is bounded by its maximum with occupancies $T,1-T$ and zeros. One can adjoin
+blocks of weight zero to use all the occupancy mass. Allocating at most $B$ to the larger of these
+two occupancies gives
+\begin{equation}
+\sum_i\frac{w_i}{\kappa-t_i}\le\frac{B}{\kappa-T}+\frac{1-T}{\kappa-(1-T)},
+\tag{5.3}
+\end{equation}
+since the remaining weight is at most $1+b-B=1-W\le1-T$. By (5.3), the coin probability is at least
+$\frac1{4.684}$. Thus we can count these pairs with coefficient
+$c_L=\frac{0.2494}{4.684}-(1+b)\rho_p$. A double atom at a sparse root has conditional probability
+at least $\frac{0.2494}{2.04}-E\rho_1>c_\ast$ because its crossing mean is at most $\frac
+E{\kappa-T}$.
+
+For a dense nonkernel root with exterior degree $rD$, we count pairs containing a light singleton in
+its own cluster. That cluster is fixed by the witness. The remaining occupancies sum to at most
+$r\le1-T$ and the total crossing mass of a pair is at most $1+b$. For $r\le0.02$, the probability of
+no further option is at least $1-\frac{0.02}{\kappa}$ and the conditional crossing mean is at most
+$\frac{1+b}{\kappa-0.02}$. For $r>0.02$, the corresponding bounds are $0.502$ and
+$\frac{1+b}{\kappa-(1-T)}$. The resulting conditional witness probabilities, after subtracting
+$(1+b)\rho_p$, exceed $0.3089$ and $0.08$, respectively. The arithmetic checks for these
+coefficients are given in Appendix~B.
+
+We now show that the total weight of witnesses at each sparse or dense nonkernel root is at least
+$c_\ast aD^2$ for sufficiently large $D$. In this count, a double atom receives $D$ times its
+conditional probability lower bound. A safe pair receives its conditional probability lower bound.
+
+First let $v$ be sparse and let $q'$ be the number of double atoms. If $q'\ge aD$, the double atoms
+alone suffice. Otherwise, at least $(1-a)D$ atoms meet $N(v)$. If some cluster has occupancy $rD$
+with $g\le r\le T$, pair its at least $(r-\ell)D$ light singleton neighbors with the at least
+$\frac{(1-r)D}{2}$ atoms meeting $N(v)$ outside that cluster. These pairs satisfy the weight cap. A
+pair excluded by an edge between its atoms determines a boundary edge of the cluster. Different
+pairs cannot determine the same edge, since the atoms partition the vertices. The count of safe
+pairs is at least
+\begin{equation}
+\left[\min\left\{\frac{(g-\ell)(1-g)}{2},\,\frac{(T-\ell)(1-T)}{2}\right\}-Fa_0\right]D^2,
+\tag{5.4}
+\end{equation}
+using concavity in $r$. Multiplying (5.4) by $c_L$ gives more than $c_\ast a_0D^2$.
+
+Suppose all occupancies are below $gD$, and let $zD$ be the number of dense atoms that meet $N(v)$.
+If $z\ge0.01$, each of these atoms has more than $(1-a_0-g-E-A_1)D>0.38D$ safe partners among the
+neighbor atoms. Exclude at most $gD$ in its own cluster, then use its exterior degree and the
+incompatible partner bound for the other exclusions. There are more than $0.0019D^2$ distinct safe
+pairs, using a factor of two for the possible ordering of a pair. Their weight at coefficient
+$c_{SS}$ exceeds $c_\ast a_0D^2$.
+
+It remains that $z<0.01$. Write $S_v=N(v)\cap S$ for the sparse neighbors and put $n_S=1-0.01-a_0$.
+Then $|S_v|\ge n_SD$ because the number of dense neighbor rows is at most $zD+q'$. Let $M_{SS}$
+count the missing edges within $S_v$ and let $M_R$ count the remaining missing edges of $G[N(v)]$.
+
+For every incompatible pair of vertices in $S_v$ choose a witnessing cluster and charge the pair to
+the vertex with greater weight at that cluster, breaking ties in a fixed order. For a given vertex
+$x$ the clusters at which it receives charges have weights $x_jD$ with $x_j\ge\frac B2$. Put
+$R'=\sum_jx_j$. The boundary bound and $x_j(B-x_j)\ge Wb$ show that it receives at most $A_1R'D$
+charges. The clusters are disjoint and each contains fewer than $gD$ neighbors of $v$. Thus $x$ has
+at least $(1-\frac{2g}{B})R'D$ neighbors outside $N(v)$ in those clusters. Since $G$ is $D$-regular,
+it has at least that many nonneighbors among the $D$ vertices of $N(v)$, counting itself. At most
+$0.014D$ of these vertices are dense. If $R'>0$, the number of charged clusters is at most
+$\frac{2R'}{B}$ and is at least one, so the loss of $0.014D$ is at most $\frac{2R'}B0.014D$.
+Therefore $x$ has at least $(1-\frac{2(g+0.014)}{B})R'D-1$ nonneighbors in $S_v$ distinct from $x$.
+Summing over charged vertices gives at most $\Gamma_0 M_{SS}+O(D)$ incompatible pairs in $S_v$,
+where $\Gamma_0=\frac{2A_1}{1-\frac{2(g+0.014)}B}$. The remaining sparse pairs have weight at least
+$(1-\Gamma_0)c_{SS}M_{SS}-O(D)$.
+
+Next consider a dense atom with exactly one row $x$ in $N(v)$. Write $m_x$ for the number of
+nonneighbors of $x$ in $S_v$ and let $r'D$ be the exterior degree of $x$. Then $m_x\ge(n_S-r')D$.
+The second row of its atom, if present, has at most $\min\{1-T,E-r'\}D$ neighbors in $S_v$, and
+incompatibility excludes at most $A_1D$. Since $n_S>E+A_1$, the ratio
+\[
+\frac{\min\{1-T,E-r'\}+A_1}{n_S-r'}
+\]
+increases up to $r'=E+T-1$ and decreases afterwards. At least the fraction
+$\Theta=1-\frac{1-T+A_1}{n_S-E+1-T}$ of the $m_x$ pairs are safe. The missing edges incident to the
+$2q'$ rows of double atoms number at most $2q'D$. The missing edges with both endpoints among the
+other dense rows number at most $\frac{(0.01+a_0)D}{2}$ times the number of these rows. Since each
+of these rows has $m_x\ge(n_S-(1-T))D$, $M_R\le1.014(\sum_xm_x+2q'D)$. The sum is over the dense
+atoms with exactly one row $x$ in $N(v)$. Applying the bounds $c_{DS}$ and $0.16$ for safe pairs and
+doubles gives weight at least $\frac{\min\{\Theta c_{DS},0.08\}}{1.014}M_R$. The coefficients for
+$M_{SS}$ and $M_R$ both exceed $2c_\ast$. As $M_{SS}+M_R\ge\frac{aD^2}{2}$, their strict margins
+absorb the $O(D)$ error.
+
+Finally let $v$ be a dense nonkernel root of exterior degree $rD\ge\delta D$. An exterior sparse
+neighbor has no more than $TD$ neighbors in the root's cluster, so it can be paired with at least
+$(1-T-r-\ell)D$ light singleton neighbors of $v$ in that cluster. A dense exterior atom has at most
+$ED$ incidences to the cluster and represents at most two neighbors of $v$. Summing over the
+exterior neighbors gives at least
+\begin{equation}
+r\min\left\{1-T-r-\ell,\frac{1-E-r-\ell}{2}\right\}D^2
+\tag{5.5}
+\end{equation}
+safe pairs when $\delta\le r\le0.1$. Multiply (5.5) by $0.3089$ on $[\delta,0.02]$ and by $0.08$ on
+$[0.02,0.1]$. The two quadratics in the minimum are concave, so their endpoint comparisons suffice.
+If $r>0.1$, pair at least $(T-\ell)D$ light neighbors in the cluster with at least $\frac{rD}{2}$
+exterior atoms. Subtract at most $Fa_0D^2$ pairs for boundary edges. In this case
+$0.08[0.05(T-\ell)-Fa_0]>c_\ast a_0$.
+
+To pass from these counts to the lists, let $Q(v)=\sum_{x\in N(v)}|L(x)\setminus L(v)|$. By the
+equality of list sizes, this also counts the incidences of colors of $L(v)$ omitted by neighbor
+lists. For each such incidence, deleting a virtual singleton loses at most $D$ candidate pairs, each
+with coefficient at most $0.3089$. Double atoms already have the color in both lists. Each safe pair
+is selected with probability at least $\frac{\kappa^2}{D^2}$ by independence across blocks. A double
+atom is selected with probability at least $\frac{\kappa}{D}\ge\frac{\kappa^2}{D}$, which accounts
+for the factor $D$ in its weight. The witness events within one color are disjoint, so the expected
+number of repeated-list-color units is at least $\kappa^2kc_\ast a-0.3089\frac{\kappa^2Q(v)}{D}$.
+
+Every outside-list incidence saves one unit if its option is selected and permanent. Conditional on
+its selection, the mean crossing count is at most $\frac1\kappa$, using the unrestricted marginals
+in other blocks. Its coin survival probability is at least $2^{-\frac1\kappa}>\frac13$, and the
+suffix rejection probability is at most $\rho_1$. Thus the expected contribution of outside-list
+incidences is at least $\frac{\kappa(\frac13-\rho_1)Q(v)}{D}\ge\frac{0.3089Q(v)}{D}$. Combining the
+two counts, using $k\ge\kappa D$ and $a\ge\kappa a_0$, gives expected saving at least
+$\kappa^4c_\ast a_0D>0.000062332D$.
+
+For list colors, the score of each color is its witness indicator. For outside-list colors it counts
+permanent neighbor rows of that color. The scores depend on the selected options meeting $N(v)$ and
+their interactions described in Section~5.1. Apply Lemma~A.2 to these scores, using its truncation
+bound for the outside-list row counts. The event that a root has fewer than
+$K_\ast=\lceil0.0000623D\rceil$ units has superpolynomially small probability. We include this event
+among the events excluded in Section~5.3. When all these bounds hold, choose exactly $K_\ast$ units
+at each sparse or dense nonkernel root. Each unit uses two permanent neighbors of a list color or
+one permanent neighbor of a color outside the list. The chosen units have disjoint sets of vertices
+at each root, since a colored neighbor can occur only in its own color and each list color has at
+most one witness.
+
+
+\subsection{Lists and Legal Partners for Repairs}
+
+For a cluster $C$ and color $c$, let $m_{C,c}$ count its options. For each kernel row $x\in C$, put
+$U_x=\sum_{c\in L(x)}(1-\frac{Am_{C,c}}{k})$. The bound $m_{C,c}\le q$ gives $U_x\ge
+k-q\ge\frac{eD}{2}-O(1)$. Call a color rare in $C$ if it has fewer than $(1-\beta)D$ users in $C$,
+and popular otherwise. A rare color has only singleton options, since $q\ge(1-w)D-O(1)$ and
+$\beta>w$. If $R_x$ colors of $L(x)$ are rare, then $U_x\ge0.99\beta R_x$, by
+$1-\frac{1-\beta}{1-w}>0.99\beta$ and $A\le1$.
+
+Let $S_x$ consist of the colors of $L(x)$ unused in the initial assignment both in $C$ and at
+exterior neighbors of $x$. For a fixed color $c$, the probability of its initial use in $C$ is
+$\frac{Am_{C,c}}{k}(1+O(D^{-\frac34}))$, by the mutually exclusive selections of its options.
+Independently, its probability of appearing at an exterior neighbor of $x$ is at most
+$\frac{\delta}{\kappa}<0.01$ by the row marginals. Thus the expected number of colors in $L(x)$
+initially unused in $C$ is $U_x+o(D)$, and $\mathbb E|S_x|\ge(1-\frac{\delta}{\kappa})U_x+o(D)$.
+Apply Lemma~A.2 to the corresponding per-color indicators, monitoring $C\cup N(x)$. With
+superpolynomially small failure probability, the number unused in $C$ is $U_x+o(D)$ and
+$|S_x|\ge0.99U_x$. The last inequality uses $U_x\ge\frac{eD}{2}-O(1)$ with fixed $e>0$.
+
+Each cluster has at most $1.007D$ colors with pair options. Indeed, such a color has more than $q$
+users, and the total number of row--color incidences in $C$ is $k|C|$. Since the number of pair
+options of a color is at most $PaD$, the expected number of paired rows selected in $C$ is at most
+$\frac{2P(1.007)}{\kappa}aD<4.19aD$. The expected number of initial holes is less than $0.02aD$, by
+the choice of $A$. For an option $A'$, let $d_{A'}$ be its total exterior degree. The selected
+options have disjoint rows, so $\sum_{A'\text{ selected}}d_{A'}\le FaD^2$. Conditional on selection
+of $A'$, the probability that it is temporary is at most $0.525\frac{d_{A'}}D$ by Section~5.1. When
+counting temporary kernel rows, an extra copy of $d_{A'}$ is needed only for an option with two
+kernel rows. Then $d_{A'}\le2\delta D$, and the number of such selected options is at most half the
+number of selected paired rows. Consequently the expected numbers of temporary or uncovered kernel
+rows, of all temporary or uncovered rows, and of temporary singleton rows or holes have the
+respective bounds
+\[
+\begin{aligned}
+\relax[0.525(F+4.19\delta)+0.02]aD&<0.56aD,\\
+[2(0.525)F+0.02]aD&<1.09aD,\\
+[0.525F+0.02]aD&<0.56aD.
+\end{aligned}
+\]
+The weighted matching estimate of Lemma~A.1 gives the bounds $4.19aD$ and $0.02aD$ on the selected
+paired rows and holes. The temporary-row estimate of Lemma~A.2 and the strict margins give the
+bounds above for the three counts.
+
+We repair uncolored kernel rows $x$ with $U_x<hD$. A hole or a temporary row with a rare old color
+is a direct target and can be colored from $S_x$. Group the other repair rows by their initially
+selected option $A'$. Each group is a swap target $T_{A'}$ with one or two nonadjacent kernel rows
+of a common popular old color $c_{A'}$. Different groups in a cluster have different old colors,
+because at most one option of any color in that cluster was selected.
+
+For a dense row $y$, write $C(y)$ for its cluster and put $d_{\mathrm{ext}}(y)=|N(y)\setminus
+C(y)|$. For each cluster $C$ and each dense row $y$, the direct targets satisfy
+\begin{equation}
+\begin{aligned}
+\sum_{x\text{ direct in }C}\frac1{|S_x|}&\le w_C+o(1), &w_C&=\frac{0.575a_0}{0.99\beta},\\
+\sum_{\substack{x\text{ direct}\\x\in N(y)\setminus C(y)}}\frac1{|S_x|}&\le L_{\mathrm{ext}}\frac{d_{\mathrm{ext}}(y)}D+o(1), &L_{\mathrm{ext}}&=\frac{0.56\delta}{0.99\beta}.
+\end{aligned}
+\tag{5.6}
+\end{equation}
+On $|S_x|\ge0.99U_x$, each inverse is bounded by the fixed weight $\frac1{0.99U_x}$. Summing over
+the $R_x$ rare labels, using the selection marginal at most $\frac1{\kappa D}$ and conditional
+temporary probability at most $0.525\frac{d_{\mathrm{ext}}(x)}D$, bounds the expected weighted count
+at $x$ from rare labels by $\frac{0.54d_{\mathrm{ext}}(x)}{\beta D^2}$. Here $U_x\ge0.99\beta R_x$
+and $\frac{0.525}{\kappa(0.99)^2}<0.54$. In the cluster sum use $\sum_{x\in C}d_{\mathrm{ext}}(x)\le
+FaD^2$. In the exterior sum use $d_{\mathrm{ext}}(x)\le\delta D$ for direct targets and at most
+$d_{\mathrm{ext}}(y)$ such targets. The weight at a hole is at most $\frac4{eD}$ for large $D$, and
+the probability of a hole is $1-A+o(1)$. Using $|C|\le2D$ and
+$1-A\le\frac{e\min\{a_0,\delta\}}{10^5}$, the expected total hole weight in a cluster is at most
+$\frac{8a_0}{10^5}+o(1)$, and in the exterior sum it is at most
+$\frac{4\delta}{10^5}\frac{d_{\mathrm{ext}}(y)}{D}+o(1)$. These terms fit the reserves
+$0.54F+0.02<0.575$ and $0.54<0.56$. To concentrate each sum, multiply the fixed weights by
+$\frac{eD}{8}$. Then the total weight of the rows of an option is at most one. Use the weighted
+matching and temporary-row estimates, and divide back to obtain an error $o(1)$.
+
+For $T_{A'}$ in $C$, a legal partner is a permanent singleton $y\in C$ with $c_{A'}\in L(y)$ and
+with no permanent exterior neighbor of color $c_{A'}$. The old color of $y$ must lie in every target
+list and be absent from the permanent exterior neighbors of each target. Let $S_{A'}$ be the set of
+legal partners. There are at most $4.19aD$ paired rows and $0.56aD$ temporary singleton rows or
+holes. At most $(Ua+\beta)D+O(1)$ rows of $C$ omit the popular color $c_{A'}$. For each target $x$,
+its list omits at most $|C|-k+U_x+o(D)$ colors used in the initial assignment in $C$, each on at
+most one singleton partner. The target exterior-neighbor tests exclude at most $2\delta D$ further
+partners. By the column bound in \textbf{Section~5.1}, the permanent exterior neighbors of color
+$c_{A'}$ exclude at most $(M+t)D$ rows. Together with the size bounds of \textbf{Lemma~4.1},
+$k\ge(1-w)D$ and $U_x<hD$, these give
+\begin{equation}
+|S_{A'}|\ge[1-(H+5U+4.19+0.56)a_0-2w-M-t-\beta-2h-2\delta]D-o(D).
+\tag{5.7}
+\end{equation}
+The right side is greater than $sD$ for sufficiently large $D$. For a uniform choice in $S_{A'}$,
+the expected normalized exterior degree is at most $\mu_p=\frac{1.005Fa_0}s$ by summing the exterior
+degrees over $C$.
+
+For each dense row $y$, at most $\xi d_{\mathrm{ext}}(y)+o(D)$ exterior neighbors are kernel repair
+rows, where $\xi=0.082$. The per-row temporary probability from \textbf{Section~5.1} is below $\xi$
+by a fixed gap, and the choice of $A$ makes the hole probability smaller than that gap. Apply
+\textbf{Lemma~A.2} to the temporary kernel rows and \textbf{Lemma~A.1} to the holes in
+$N(y)\setminus C(y)$.
+
+Impose the list and row counts above together with the witness counts in \textbf{Section~5.2} and
+the light-column bounds in \textbf{Section~5.1}. Each failure probability is superpolynomially
+small. Use an independent random seed for the matching in each block, and independent coins for the
+physical crossing edges. A test centered at a vertex monitors its neighborhood, its cluster, or
+both. For a cluster test, use any fixed vertex of that cluster as its center. A physical interaction
+joins two blocks by an edge, and a medium-weight interaction joins them via their common destination
+cluster. Since each cluster has diameter at most two, both kinds of interaction stay within bounded
+distance of the center. A light-column test reads only the blocks meeting the exterior neighborhood
+of its destination cluster. Thus each test is determined by seeds and coins in a ball of fixed
+radius about its center. A ball of any fixed radius contains polynomially many vertices in $D$, and
+there are polynomially many tests per center. In particular, the colors of relevant light columns
+occur in the lists of exterior neighbors of that cluster. For each test, the union of all seed and
+coin sets disjoint from its own set is still disjoint from it. The corresponding independence gives
+a dependency degree polynomial in $D$. By \textbf{Lemma~3.3}, there is an initial outcome satisfying
+all the tests. Fix such an outcome.
+
+\subsection{Simultaneous Repairs and Retained Witnesses}
+
+Independently for each direct target $x$, choose a uniform color in $S_x$. Independently for each
+swap target $T_{A'}$, choose a uniform partner in $S_{A'}$, give the targets the partner's old
+color, and give the partner the old target color $c_{A'}$. \textbf{Figure~2} shows an exchange with
+two targets.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small}]
+  \tikzset{vertex/.style={draw,circle,minimum size=0.5cm,inner sep=0pt}}
+  \node [font=\bfseries] at (-2.1,0.7) {Before};
+  \node [font=\bfseries] at (2.1,0.7) {After};
+  \node [vertex,label=below:{$x_1$}] at (-3.1,0) {};
+  \node [vertex,label=below:{$x_2$}] at (-2.3,0) {};
+  \node [vertex,fill=blue!15,label=below:{$y$}] at (-1.05,0) {$d$};
+  \node [vertex,fill=blue!15,label=below:{$x_1$}] at (1.05,0) {$d$};
+  \node [vertex,fill=blue!15,label=below:{$x_2$}] at (1.85,0) {$d$};
+  \node [vertex,fill=gray!20,label=below:{$y$}] at (3.1,0) {$c$};
+  \node at (-2.7,-0.8) {Targets};
+  \node at (-1.05,-0.8) {Partner};
+  \node at (1.45,-0.8) {Targets};
+  \node at (3.1,-0.8) {Partner};
+  \draw[->] (-0.3,0)--(0.3,0);
+\end{tikzpicture}
+\caption{A color exchange. The uncolored targets $x_1,x_2$, whose initial color was $c$, receive the partner $y$'s color $d$. The partner receives $c$.}
+\end{figure}
+
+All new colors belong to their assigned lists, and the constraints on $S_x$ and $S_{A'}$ preclude
+conflicts with unchanged permanent rows. Direct repairs use initially unused cluster colors, and
+swaps use initially selected colors. The initial singleton colors are distinct, and the old target
+colors are distinct and absent from permanent rows. Thus if partners are distinct and direct colors
+in each cluster are distinct, no new conflict occurs within a cluster.
+
+For two distinct repair variables $i,j$, let $E_{ij}$ be the event of a duplicate direct color in a
+cluster, a duplicate partner, or a new monochromatic crossing edge between rows changed by the two
+repairs. Write $R(i)=\sum_{j\ne i}\mathbb P(E_{ij})$. There are at most $mD$ swap variables in each
+cluster, where $m=0.56a_0$.
+
+At a direct variable the total probability for other direct variables is at most
+$w_C+L_{\mathrm{ext}}\delta+o(1)$, by (5.6). For each exterior fixed swap target, the probability of
+a color match is at most $\frac1{sD}$, since possible partners have distinct old colors. This costs
+at most $\frac{\xi\delta}{s}+o(1)$. For a possible partner neighbor in another cluster, condition on
+the direct color. There is at most one swap target in that cluster with that old color. The chance
+it chooses the neighbor as its partner is at most $\frac1{sD}$. Thus at a direct variable, $R(i)\le
+w_C+L_{\mathrm{ext}}\delta+\frac{(1+\xi)\delta}{s}+o(1)$.
+
+Writing $R_s=R(i)$ for a swap variable $i$, we have
+\begin{equation}
+R_s\le\frac{m+4\xi\delta+(1+\xi)\mu_p}{s}+\frac{2\delta m}{s^2}+L_{\mathrm{ext}}\mu_p+o(1).
+\tag{5.8}
+\end{equation}
+\begin{enumerate}
+\item A duplicate partner has probability at most $\frac1{sD}$ for each of at most $mD$ other swaps in the cluster, for a sum at most $\frac ms$.
+\item The fixed target rows have at most $2\delta D$ exterior incidences. A conflict between these rows and fixed direct or swap targets has probability at most $\frac1{sD}$ per adjacent target, by the distinct possible old partner colors. Charging the two types separately gives the bound $\frac{4\xi\delta}{s}+o(1)$.
+\item Given the chosen partner $y$, its fixed exterior swap target neighbors contribute at most $\frac{\xi d_{\mathrm{ext}}(y)}{sD}+o(1)$. For a neighbor that may be another chosen partner, only a swap with old target color $c_{A'}$ can cause a conflict. At most one such swap is in its cluster, and the chance it chooses that neighbor is at most $\frac1{sD}$. Averaging both contributions over $y$ gives $\frac{(1+\xi)\mu_p}{s}+o(1)$.
+\item For a fixed target versus another chosen partner, consider each of its at most $2\delta D$ exterior neighbor incidences and each of at most $mD$ swaps in the neighbor's cluster. The probability of choosing that neighbor is at most $\frac1{sD}$. Independently, the probability that the fixed target receives the other swap's old target color is at most $\frac1{sD}$. These terms total at most $\frac{2\delta m}{s^2}$.
+\item Given $y$, its direct target neighbors contribute at most $L_{\mathrm{ext}}\frac{d_{\mathrm{ext}}(y)}D+o(1)$ by (5.6). Their average contribution is at most $L_{\mathrm{ext}}\mu_p+o(1)$.
+\end{enumerate}
+The constant part of the direct bound is below $0.232679$, and that of (5.8) is below $0.242829$.
+Both are strictly below $0.58(1-0.58)=0.2436$.
+
+To impose the witness constraints, put $q_0=0.58$, $r=\lfloor0.052K_\ast\rfloor+1$, and
+$l=\lfloor0.002K_\ast\rfloor$. For large $D$, $1\le l\le r-1$. A repair variable hits a root if it
+chooses a partner in that root's fixed witness vertex set. For a subset $V'$ of the repair
+variables, let $Z(V')$ be the probability of avoiding all binary events supported in $V'$ and having
+fewer than $r$ hits from $V'$ at every root. We prove $Z(V')\ge q_0Z(V'\setminus\{i\})$ for each
+$i\in V'$ by induction on $|V'|$, starting with $Z(\varnothing)=1$.
+
+Fix $i\in V'$ and put $W'=V'\setminus\{i\}$. If $E_{ij}$ occurs on an outcome good for $W'$, then
+that outcome also satisfies the constraints on $W'\setminus\{j\}$, which depend on neither $i$ nor
+$j$. By independence and the inductive ratio on $W'$, the total probability of such binary failures
+is at most $\frac{R(i)}{q_0}Z(W')$.
+
+For one root, a new threshold failure when adding $i$ requires $i$ to hit and exactly $r-1$ hits
+among the variables in $W'$. Each such outcome contains $\binom{r-1}{l}$ subsets of $l$ of these
+hits. For any such set $I\subseteq W'$, drop its variables from the old avoidance constraints. These
+constraints can only become weaker, and those remaining depend on neither $I$ nor $i$. If $p_j$ is
+the hit probability of $j$ at the root, the probability of the required hits and the remaining good
+event is at most $p_i\prod_{j\in I}p_j\,Z(W'\setminus I)$. Repeatedly applying the inductive ratios
+gives $Z(W'\setminus I)\le q_0^{-l}Z(W')$. Sum over the $l$-subsets and divide by the multiplicity
+$\binom{r-1}{l}$. Using the elementary symmetric sum bound by the $l$-th power of the sum divided by
+$l!$, the probability of this new failure, divided by $Z(W')$, is at most
+\begin{equation}
+\frac{p_i(\sum_j\frac{p_j}{q_0})^l}{l!\binom{r-1}{l}}\le p_i\left(\frac{\sum_jp_j}{q_0(r-l)}\right)^l.
+\tag{5.9}
+\end{equation}
+Each witness vertex can be chosen only by swaps in its own cluster. There are at most $mD$ such
+swaps, and each chooses the vertex with probability at most $\frac1{sD}$. Summing over at most
+$2K_\ast$ witness vertices gives $\sum_jp_j\le\frac{2m}{s}K_\ast$. Now $r-l>0.05K_\ast$ and
+$\frac{2m}{q_0s}<0.05$. Because $l$ grows linearly in $D$, (5.9) is exponentially small. A swap can
+hit witnesses of only $O(D^2)$ roots, since each witness vertex is a neighbor of its root and the
+possible partners occupy one $O(D)$-row cluster. A direct variable has no hits. Summing these
+normalized threshold costs gives $o(1)$, and the strict inequality $R(i)<q_0(1-q_0)$ leaves room for
+them. This proves the inductive ratio. In particular there are choices with no binary conflicts and
+with fewer than $r$ hits at every root.
+
+Fix such choices. Only a changed partner can destroy an old witness, since target rows were
+initially uncolored. The chosen witness units at a root use disjoint vertex sets, so each hit
+destroys at most one unit. Hence at least $0.948K_\ast>wD$ units survive at every sparse or dense
+nonkernel root.
+
+Let $d_R(v)$ denote the number of currently uncolored neighbors of $v$. At an uncolored sparse or
+dense nonkernel vertex $v$, each surviving witness saves one distinct incidence when bounding the
+number of forbidden list colors by the number of colored neighbors. The available list therefore has
+size at least $k-D+d_R(v)+0.948K_\ast>d_R(v)$. For an uncolored kernel row $x$ in a cluster $C$, we
+have $U_x\ge hD$, so initially $U_x+o(D)\ge hD+o(D)$ colors of its list were unused in $C$. If $n_C$
+rows of $C$ were uncolored before repairs and $r_C$ of them were repaired, at most $r_C$ of these
+initially unused colors can have been introduced, all through direct repairs. There are at most
+$n_C-r_C$ residual neighbors in $C$. Counting forbidden colors at colored exterior neighbors and
+uncolored exterior neighbors together costs at most $\delta D$. Thus the available list size minus
+the residual degree is at least $[h-1.09a_0-\delta]D+o(D)>0$. Every remaining row now has more
+available colors than uncolored neighbors. Greedy list coloring completes the coloring.
+
+\section{Proof of Theorem 1.2}
+
+\begin{proof}
+Take $\mu=1-0.000059=0.999941$. Fix $\zeta\in[\mu,1]$ and $\varepsilon>0$,
+and let $G$ satisfy $\Delta_2(G)\le\zeta\Delta(G)$. Put $D_G=\Delta(G)$
+and set $D=\lceil\frac{\zeta D_G}{\mu}\rceil$. Then $D\ge D_G$.
+By \textbf{Lemma 3.1}, $G$ has an induced copy in a $D$-regular graph
+$\widehat G$ of maximum codegree at most $\max\{\Delta_2(G),1\}$. Since
+$\Delta_2(G)$ is an integer and $\mu D\ge\zeta D_G$, we have
+$\Delta_2(G)\le\lfloor\mu D\rfloor$. For sufficiently large $D_G$, the
+same bound holds for $1$.
+
+Put $e=\frac12\min\{1-\mu,\frac{\mu\varepsilon}{2\zeta}\}$ and
+$k=\lceil(\mu+e)D\rceil$. For every list assignment on $G$ of size $k$,
+give each copy of a vertex in $\widehat G$ its original list. The
+hypotheses of Section 4 hold for $\widehat G$. Section 5 colors $\widehat G$
+from the copied lists, for all sufficiently large $D$. Restriction to a copy
+of $G$ gives $\chi_\ell(G)\le k$. Finally,
+\[
+  k\le(\mu+e)D+1
+  \le\left(\zeta+\frac{e\zeta}{\mu}\right)D_G+\mu+e+1
+  \le(\zeta+\varepsilon)D_G
+\]
+for sufficiently large $D_G$. The last inequality uses
+$\frac{e\zeta}{\mu}\le\frac{\varepsilon}{2}$. The choice of $e$ depends
+only on $\zeta,\varepsilon$, and the constants of (4.1) are fixed. Thus
+the required degree threshold depends only on $\zeta,\varepsilon$.
+\end{proof}
+
+\appendix
+\renewcommand{\thelemma}{\Alph{section}.\arabic{lemma}}
+\section{The Matching Construction and Concentration}
+\label{app:matching}
+
+To choose color classes in a block, represent each vertex by a row resource and each
+color by a column resource. An option is a hyperedge consisting of the row resources of
+the vertices in the class and the column resource of its color. A matching uses each row
+and column at most once. We prove the matching estimate for fixed rank $R$. The options
+for singleton and two-vertex classes have rank at most three.
+
+\begin{lemma}\label{lem:matching-construction}
+Fix an integer $R\ge 2$ and a real number $0<b\le 1$. Let $k$ be between two fixed
+positive multiples of $D$. Let $\mathcal H$ be a hypergraph of rank at most $R$ and
+maximum degree at most $k$, with codegrees $O(D^{1-b})$ and polynomially many vertices
+and edges in $D$.
+
+For every fixed $\eta>0$, there is a constant $1-\eta<A<1$ and, for all sufficiently
+large $D$, a random matching $M$ with the following properties. Each edge belongs to $M$
+with probability
+\[
+  \frac{A}{k}(1+O(D^{-b})),
+\]
+up to an additive error smaller than every fixed negative power of $D$.
+
+For every fixed $s$, the probability that $M$ contains all of any $s$ prescribed
+pairwise disjoint edges is $\left(\frac{A}{k}\right)^s(1+O(D^{-b}))$.
+
+For fixed weights $w(e)\in[0,1]$ with $\sum_e w(e)=O(D^2)$,
+\[
+  \sum_{e\in M}w(e)=\frac{A}{k}\sum_e w(e)+o(D)
+\]
+except with probability smaller than every fixed negative power of $D$. The estimate
+holds simultaneously for any prescribed family of polynomially many such weight
+functions.
+\end{lemma}
+
+\begin{proof}
+Pad each edge to size $R$ with new resources used only by that edge. The padding leaves
+the maximum degree and codegree bounds valid and adds at most $R|E(\mathcal H)|$
+resources. Fix a small $p>0$ and put $\rho=e^{-p(1+p)}$. We use a fixed number $T$ of
+rounds. Let $\mathcal F_i$ be the history before round $i$. For $0\le i<T$, put
+\[
+  d_i=k\rho^{(R-1)i},\qquad a_i=\frac{p}{d_i}.
+\]
+Conditional on all the outcomes before round $i$, activate each residual edge
+independently with probability $a_i$. For each residual resource $u$, sample a Bernoulli
+variable with success probability
+\[
+  q_u=\rho(1-a_i)^{-\deg_i(u)}.
+\]
+The resource variables are mutually independent and independent of the activations,
+given the history before round $i$. Retain an activated edge when it meets no other
+activated edge and all of its resource variables succeed. Then delete every resource
+incident with an activated edge or whose variable fails, and take the induced residual
+hypergraph. The retained edges from all rounds form a matching. Before round $i$, stop
+if the maximum residual degree exceeds $d_i+C_iD^{1-\frac{b}{4}}$, for constants $C_i$
+specified below. On an unstopped history, $q_u\le 1$ for large $D$, since $\rho
+e^p=e^{-p^2}<1$ and $(1-a_i)^{-\deg_i(u)}\le e^{p+o(1)}$.
+
+Let $E_i(u)$ be the set of residual edges containing $u$. For a set $S$ of bounded size,
+all resources in $S$ survive if their variables succeed and no edge in $\bigcup_{u\in S}
+E_i(u)$ is activated. Multiplying these probabilities and substituting the definition of
+$q_u$ gives
+\begin{equation}\tag{A.1}\label{eq:matching-resource-survival}
+  \rho^{|S|}(1-a_i)^{|\bigcup_{u\in S}E_i(u)|-\sum_{u\in S}\deg_i(u)}
+  =\rho^{|S|}(1+O(D^{-b})).
+\end{equation}
+The absolute value of the exponent of $1-a_i$ is bounded by the sum of the codegrees
+over pairs in $S$. Thus the last estimate uses $a_i=O(D^{-1})$ and holds uniformly over
+unstopped histories.
+
+To bound the stopping probability, fix a residual resource $u$ and let $Z_u$ count the
+edges incident with $u$ whose other $R-1$ resources survive. If $u$ survives, its
+next-round degree is $Z_u$. By \eqref{eq:matching-resource-survival}, the conditional
+mean of $Z_u$ is $\rho^{R-1}\deg_i(u)(1+O(D^{-b}))$. An activation at $e$ has change
+bound
+\[
+  L_e=\sum_{v\in e,\ v\ne u}\operatorname{codeg}_i(u,v).
+\]
+These bounds have maximum $O(D^{1-b})$ and total $O(D^2)$. An auxiliary coin at $v\ne u$
+has change bound $\operatorname{codeg}_i(u,v)$, whose total over $v$ is $O(D)$. For a
+Bernoulli trial of probability $a$ and change bound $L$, the corresponding conditional
+variance of the Doob increment is at most $a(1-a)L^2$. The activation probabilities are
+$O(D^{-1})$, so the two types of trials together have conditional variance sum
+$O(D^{2-b})$. The jumps are $O(D^{1-b})$. The martingale Bernstein bound in
+\textbf{Lemma 3.4} at deviation $D^{1-\frac{b}{4}}$ gives a tail $\exp(-D^{\Omega(1)})$.
+Take $C_0=0$ and choose $C_{i+1}$ to absorb the conditional mean error $O(D^{1-b})$, the
+previous degree-cap error, and the deviation. Since the number of resources is
+polynomial in $D$ and $T$ is fixed, the stopping probability is smaller than every fixed
+negative power of $D$.
+
+Given the history at the start of an unstopped round $i$ in which $e$ is residual, its
+retention probability is
+\begin{equation}\tag{A.2}\label{eq:matching-retention}
+  a_i\prod_{u\in e}q_u(1-a_i)^{|\bigcup_{u\in e}E_i(u)|-1}
+  =a_i\rho^R(1+O(D^{-b})).
+\end{equation}
+Iterating \eqref{eq:matching-resource-survival} for the resources of $e$ gives its
+availability probability $\rho^{Ri}(1+O(D^{-b}))$, up to the stopping error. Summing the
+probabilities of retaining $e$ in the $T$ rounds therefore gives the stated marginal
+with
+\begin{equation}\tag{A.3}\label{eq:matching-marginal}
+  A=p\rho^R\frac{1-\rho^T}{1-\rho}.
+\end{equation}
+As $p$ tends to zero, the factor $\frac{p\rho^R}{1-\rho}$ in
+\eqref{eq:matching-marginal} tends to one. Choose $p$ sufficiently small, and then $T$
+sufficiently large, to make $A>1-\eta$. Also $A<1$, since $p\rho<1-\rho$.
+
+For the joint marginal, prescribe a retention round for each of the pairwise disjoint
+edges. In a round, require the edges assigned that round to be retained and the
+resources of the later edges to survive. The prescribed edges are disjoint. We multiply
+the activation probabilities for edges assigned to the current round, the success
+probabilities for the resource variables, and the nonactivation probabilities for all
+remaining edges incident with the prescribed resources. As in
+\eqref{eq:matching-resource-survival} and \eqref{eq:matching-retention}, the overlaps
+among the activation sets change the independent leading factors by a relative
+$O(D^{-b})$: there are only $O(D^{1-b})$ overlapping edges by the codegree bound. The
+estimate is uniform over unstopped histories. Multiply over the rounds and sum over
+assignments of the $s$ retention rounds to obtain the product marginal. Dividing the
+stopping error by $k^{-s}$ still gives a superpolynomially small error.
+
+For the weighted conclusion, let $W_i$ be the total residual edge weight at the start of
+round $i$. Equation \eqref{eq:matching-resource-survival} gives $\mathbb
+E(W_{i+1}\mid\mathcal F_i)=\rho^R W_i+O(D^{2-b})$. An activation can affect the survival
+of the residual edges meeting the activated edge. The sum of their weights is $O(D)$.
+Summing these change bounds over activations gives $O(D^3)$, since each weighted
+residual edge meets $O(D)$ activation trials. A resource coin affects only edges
+containing its resource. The largest change bound is $O(D)$, and their sum is at most
+$RW_i=O(D^2)$. The total predictable variance is $O(D^3)$, using the factor
+$a_i=O(D^{-1})$ for the activation trials. \textbf{Lemma 3.4} at deviation $D^{\frac74}$
+gives, with superpolynomially high probability,
+\[
+  W_{i+1}=\rho^R W_i+O(D^{\frac74}+D^{2-b}),\qquad
+  W_i=\rho^{Ri}W_0+O(D^{\frac74}+D^{2-b}).
+\]
+
+For the retained weight, expose the activations in a fixed order before exposing the
+resource coins. Conditional on $\mathcal F_i$, take the Doob martingale of the retained
+weight in this order. Stop it at the first activation prefix containing active weight
+greater than $C_wD$, for a sufficiently large fixed $C_w$, or more than $\lceil(\log
+D)^2\rceil$ active edges through any resource. If neither condition occurs, run the
+martingale through the final resource coin. The corresponding counts after all trials
+have means $O(D)$ and $O(1)$, respectively. \textbf{Lemma 3.5} and a union bound over
+the resources give a superpolynomially small stopping probability. When the activation
+at $e$ is toggled, only $e$ and activated edges meeting $e$ can change their isolation
+status. The conditional means still average over all unexposed trials, including the
+coins. Before the trial at $e$, the difference between the two means is at most
+\[
+  w(e)+\sum_{\substack{f\text{ exposed active}\\ f\cap e\ne\varnothing}}w(f)
+      +a_i\sum_{\substack{f\text{ unexposed}\\ f\cap e\ne\varnothing}}w(f).
+\]
+Each jump of the stopped martingale uses a prefix that still meets the bounds before the
+trial. Hence the displayed mean difference is $O((\log D)^2)$, including for a trial
+that triggers stopping. The sum of the first terms is $O(D^2)$ by $W_i=O(D^2)$. The
+exposed active terms sum to $O(D^2)$ because their total weight is $O(D)$ and each
+occurs in at most $O(D)$ neighbor sums. The unexposed terms sum to $O(a_iDW_i)=O(D^2)$.
+Multiplying the squared mean differences by the activation probabilities $a_i=O(D^{-1})$
+gives total predictable activation variance $O(D(\log D)^2)$. If the martingale reaches
+the resource coins, each coin affects at most one isolated activated edge. The variance
+from these coins is at most $R\sum_{e\text{ isolated and active}}w(e)^2=O(D)$. Apply
+\textbf{Lemma 3.4} to the stopped martingale. Its initial value is the expected retained
+weight given $\mathcal F_i$, calculated by \eqref{eq:matching-retention}. Except on the
+stopping event, its final value is the retained weight. Thus that weight is
+\[
+  a_i\rho^R W_i(1+O(D^{-b}))+O(D^{\frac34})
+\]
+with superpolynomially high probability. Substituting the residual weight estimate and
+summing the fixed rounds yields
+\[
+  \sum_{e\in M}w(e)=\frac{A}{k}W_0+O(D^{\frac34}+D^{1-b})
+  =\frac{A}{k}W_0+o(D).
+\]
+A polynomial union bound proves the simultaneous statement.
+\end{proof}
+
+\begin{lemma}\label{lem:matching-concentration}
+Use independent block processes on polynomially many blocks from \textbf{Lemma A.1},
+with fixed rank and the same $k,p,T$. All options of one color in a block share a
+column. Fix $O(D)$ physical rows and let $\mathcal P$ be the options meeting them. We
+call the options in $\mathcal P$ monitored. For each color $c$, let $J_c$ be a graph on
+the options of color $c$, with edges between options in different blocks. Suppose that
+each $J_c$ has maximum degree $O(D^{1+\theta})$, where $0\le\theta<b$ and $\theta<1$.
+For each row and color there is at most one option using that row and the column of that
+color.
+
+Suppose $F=\sum_c F_c$, where $0\le F_c\le 1$, and the value of $F_c$ is determined by
+the selected monitored options of color $c$ and their selected neighbors in $J_c$.
+
+Then, with superpolynomially high probability,
+\[
+  F=\mathbb EF+O(D^{1-u})\quad\text{for every fixed}\quad
+  0<u<\min\left\{b-\theta,\frac{1-\theta}{3}\right\}.
+\]
+The bounds are uniform over polynomially many prescribed tests.
+
+The same conclusion holds, after reducing $u$ if necessary, if each $F_c$ is bounded by
+a fixed power of $\log D$. It also holds for weighted counts of rows of fixed weight in
+$[0,1]$ whose status has the stated dependence on the selected options.
+
+For each color $c$, the score $F_c$ may also use independent fair coins on physical
+crossing edges between selected options of color $c$, at least one of which is
+monitored. These coins are independent of the block matchings. Assume each option has
+$O(D)$ physical crossing incidences and that the corresponding option pairs are edges of
+$J_c$.
+\end{lemma}
+
+\begin{proof}
+Each physical row has degree $O(D)$ in its option hypergraph, so $|\mathcal P|=O(D^2)$.
+Any matching contains at most $O(D)$ monitored options because each uses at least one of
+the fixed rows. Only polynomially many colors meet those options. Subtract the constant
+contributions of all other colors.
+
+Let $\mathcal F_i$ be the history of all blocks before round $i$. Call it good if no
+block has stopped and all blocks satisfy the degree cap for round $i$. At $i=T$ there is
+no further cap. Given a good $\mathcal F_i$, all activation trials and resource coins of
+round $i$ are independent. In particular, the probabilities $q_v$ use the degrees before
+sampling round $i$. Applying \eqref{eq:matching-resource-survival} and
+\eqref{eq:matching-retention} from round $i$ onward gives the conditional future
+selection probability of a residual option as
+\[
+  r_i(1+O(D^{-b})),\qquad r_i=\frac{A_{T-i}}{d_i},\qquad
+  A_s=p\rho^R\frac{1-\rho^s}{1-\rho},
+\]
+up to a superpolynomially small error, uniformly over good histories. A column used by
+an earlier selection keeps its chosen option. In every other column assign probability
+$r_i$ to each residual option and assign the rest to choosing none. For each color, take
+the expected score under these comparison distributions, independently across blocks.
+Write $P_i$ for the sum of these expectations.
+
+The comparison distributions for round $i+1$ are defined after every outcome from a good
+$\mathcal F_i$, including an outcome that violates the next degree cap. Indeed
+$A_\infty=\frac{p\rho^R}{1-\rho}<\rho^{R-1}$, so the probability assigned to residual
+options in a surviving column is at most $\frac{A_\infty}{\rho^{R-1}}+o(1)<1$, even if
+the next degree cap fails. On a good $\mathcal F_i$, couple the actual and comparison
+choices of each color in each block by matching the common mass of each outcome,
+including the null outcome. Then the probability that a given option is present in
+exactly one choice is $O(D^{-1-b})$. The sum of these probabilities for monitored
+options is $O(D^{1-b})$. A discrepancy at an unmonitored option can change the score
+only when a monitored neighbor is chosen in at least one of the two coupled
+configurations. The expected number of these monitored choices is $O(D)$, including at
+most $O(D)$ earlier selections. Each has $O(D^{1+\theta})$ interaction neighbors. The
+relevant two blocks have independent couplings, so the discrepancy probability
+multiplies the probability of choosing the monitored neighbor. Summing gives
+\begin{equation}\tag{A.4}\label{eq:matching-coupling}
+  |P_i-\mathbb E(F\mid\mathcal F_i)|=O(D^{1+\theta-b}).
+\end{equation}
+All couplings in \eqref{eq:matching-coupling} are for one color at a time. Summing their
+error bounds uses linearity of expectation.
+
+Fix a good $\mathcal F_i$. Regard $P_{i+1}$ as a function of the complete round-$i$
+trial vector. Reveal its activations in a fixed order and then its resource coins. To
+bound the increments of the Doob martingale of $P_{i+1}$, let $I_g$ indicate the
+current-round activation of a residual monitored option $g$, and let $s_g$ indicate that
+$g$ was selected in an earlier round. For a sufficiently large fixed $C$, put
+\[
+  U_g=C(s_g+I_g+D^{-1}),\qquad
+  W_f=\mathbf{1}_{f\in\mathcal P}+\sum_{\substack{g\in\mathcal P\\g\sim_J f}}U_g.
+\]
+Use $J=\bigcup_c J_c$. For an option selected earlier, take $s_g=1$ and $I_g=0$. Omit
+all other nonresidual options. The probability that a monitored option is chosen by the
+comparison distribution at round $i+1$ is at most $U_g$: a new retained option must have
+been activated, and a residual option has comparison probability $O(D^{-1})$.
+
+Couple comparison choices when one option $f$ changes its selection status. If $f$ is
+monitored, only its own color score can change, by at most one. Otherwise it affects the
+score only in the presence of a selected monitored neighbor in $J$. The expected change
+is thus $O(W_f)$. Removing a residual resource $v$ removes the comparison probabilities
+of the remaining options containing $v$, so the resulting change is at most
+$\frac{C}{D}\sum_{h\ni v}W_h$. Toggling an activation at $f$ changes selected status
+only for $f$ and at most $R$ isolated activated edges meeting it: those edges are
+pairwise disjoint and use distinct resources of $f$. Only the resources of $f$ can
+change residual survival. Thus its conditional absolute mean-change is bounded by a
+constant times the conditional mean of
+\begin{equation}\tag{A.5}\label{eq:matching-influence}
+  W_f+\sum_{h\sim_{\mathcal H} f}I_h W_h
+    +\frac{C}{D}\sum_{v\in f}\sum_{h\ni v}W_h.
+\end{equation}
+Each removed residual option has comparison probability $O(D^{-1})$. For any affected
+edge $h\ne f$ in the middle term, its column is already nonresidual in both trial
+outcomes because $h$ remains activated. If the column of $f$ changes its residual
+status, the resource term includes its changed masses.
+
+Every change in one trial has a constant bound as well. Changing a fixed selected option
+affects its color score by at most one, and only a bounded number of such options
+change. Each affected resource changes at most $O(D)$ comparison probabilities, each of
+size $O(D^{-1})$. The bound on one trial therefore holds also when $W_f$ exceeds a
+constant.
+
+Stop the Doob martingale at the first prefix in which more than $C_0D$ monitored options
+are exposed active or a monitored option has more than $C_0(D^\theta+(\log D)^2)$
+exposed active interaction neighbors. If no such prefix occurs, continue through the
+final resource coin. Each complete count is a sum of independent Bernoulli indicators of
+mean $O(D)$ or $O(D^\theta)$, respectively. For a sufficiently large fixed $C_0$,
+\textbf{Lemma 3.5} and a polynomial union bound make stopping superpolynomially
+unlikely. Each jump through the stopping time uses the counts at the preceding prefix.
+For each stopped path, define
+\[
+  \overline U_g=C\left(s_g+\mathbf{1}_{\{g\text{ exposed active before stopping}\}}+D^{-1}\right).
+\]
+Their total is $O(D)$, including the $O(D)$ earlier selections and the contribution
+$O(D^{-1}|\mathcal P|)$. The conditional mean of any unexposed activation is
+$O(D^{-1})$, so a constant multiple of $\overline U_g$ also bounds its contribution to
+the conditional influence. With the corresponding $\overline W$,
+\begin{equation}\tag{A.6}\label{eq:matching-influence-sums}
+  \sum_f\overline W_f=O(D^{2+\theta}),\qquad
+  \sum_{f\text{ exposed active}}\overline W_f=O(D^{1+\theta}\log^2 D).
+\end{equation}
+The second bound follows by reversing the interaction sum and using the stopping bound
+at every monitored option.
+
+All random activations appearing in $W_h$ are of interaction neighbors in other blocks.
+Given the exposed trials, any unexposed $I_h$ is therefore independent of the unexposed
+indicators in $W_h$, with mean $O(D^{-1})$. Conditioning on an exposure prefix before
+the stopping rule is triggered imposes no further restriction on unexposed trials. Sum
+\eqref{eq:matching-influence} along the exposure path. Its first term has total
+$O(D^{2+\theta})$. For exposed active neighbors, \eqref{eq:matching-influence-sums} and
+the $O(D)$ hypergraph neighbors of each option give a total of $O(D^{2+\theta}\log^2
+D)$. For unexposed neighbors the extra $O(D^{-1})$ factor gives $O(D^{2+\theta})$. The
+resource term has that same order because resource degrees are $O(D)$ and rank is fixed.
+These bounds hold pathwise up to stopping.
+
+For an activation trial, its Doob increment variance is bounded by the activation
+probability times the square of its conditional mean difference. Since the difference is
+bounded by a constant, its square is at most a constant times its absolute value. The
+predictable activation variance through the stopping time is $O(D^{1+\theta}\log^2 D)$.
+After fixing activations, a resource coin changes at most one isolated selected edge and
+its resource's future survival. Summing its mean-change bounds gives at most
+\[
+  C\sum_{f\text{ active}}W_f+\frac{C}{D}\sum_v\sum_{f\ni v}W_f
+  =O(D^{1+\theta}\log^2 D).
+\]
+The deterministic constant influence bound therefore gives the same predictable variance
+order for the auxiliary coins. \textbf{Lemma 3.4} applied to the stopped Doob martingale
+gives a superpolynomially small tail at deviation $D^{1-u}$ whenever $2u<1-\theta$. Its
+initial value is $\mathbb E[P_{i+1}\mid\mathcal F_i]$, and its final value agrees with
+$P_{i+1}$ except on the superpolynomially small stopping event.
+
+Let $Y_i=\mathbb E[F\mid\mathcal F_i]$. Given a good $\mathcal F_i$, equation
+\eqref{eq:matching-coupling} bounds $|P_{i+1}-Y_{i+1}|$ on good next-round histories by
+$O(D^{1+\theta-b})$. Bad next-round histories have superpolynomially small conditional
+probability by the degree-cap estimate and a union bound over the blocks. The two
+expectations are bounded by the polynomial number of relevant colors, so those histories
+contribute a superpolynomially small error. Since $\mathbb E[Y_{i+1}\mid\mathcal
+F_i]=Y_i$, we obtain $\mathbb E[P_{i+1}\mid\mathcal F_i]=Y_i+O(D^{1+\theta-b})$.
+Together with the stopped-martingale estimate and \eqref{eq:matching-coupling} for the
+next round, this gives $|Y_{i+1}-Y_i|=O(D^{1-u})$ except with superpolynomially small
+probability, since $u<b-\theta$. Sum over the fixed number of rounds to obtain the
+concentration of $F$.
+
+For scores using crossing-edge coins, first average over the coins conditional on the
+block matchings, and call this average $\overline F$. Each color uses only the coin
+edges joining selected monitored options to selected interaction neighbors. The averaged
+scores thus have the dependence treated above, and $\overline F=\mathbb EF+O(D^{1-u})$
+with superpolynomially high probability.
+
+Fix a potential monitored option of color $c$. The indicators that other blocks choose
+one of its physical competitors of color $c$ are independent, since each block can
+select at most one option of that color. The sum of the probabilities is $O(1)$, by the
+$O(D)$ physical incidences and the $O(D^{-1})$ marginal in \textbf{Lemma A.1}.
+\textbf{Lemma 3.5} and a union bound over the potential monitored options give $O((\log
+D)^2)$ selected physical competitors per monitor, except with superpolynomially small
+probability. For matchings satisfying this bound, the $O(D)$ selected monitors use only
+$O(D(\log D)^2)$ independent fair coins, since each pair of options has a bounded number
+of physical edges. Given the matchings, one coin affects at most one actual color and
+changes its score by at most one. \textbf{Lemma 3.2} gives $F=\overline F+O(D^{1-u})$
+with superpolynomially high conditional probability, since $2u<1$.
+
+For weighted counts of selected rows with a specified status, the contribution of a
+color is bounded by the number of monitored rows selected with that color. The number of
+selected rows has independent block contributions, each at most the fixed rank. Its mean
+is bounded by the sum of $O(D)$ row--color marginals of size $O(D^{-1})$. Truncating
+each color score at $\lceil(\log D)^2\rceil$ changes the count only with
+superpolynomially small probability and changes its expectation by a superpolynomially
+small amount. Divide the truncated score by this bound, apply the concentration
+estimate, and multiply back. The same rescaling treats scores bounded by any fixed power
+of $\log D$, at the expense of a smaller $u$. The weight of initially uncovered rows
+equals the total fixed row weight minus the weight of selected rows. Apply \textbf{Lemma
+A.1} to the selected weight, after scaling each option's weight by the rank.
+\end{proof}
+\section{Exact Numerical Comparisons}
+\label{app:exact-numerical-comparisons}
+
+Throughout this appendix use the constants in (4.1) and \(w=0.000059\).
+All decimals are exact. Direct substitution and clearing positive
+denominators give the elementary comparisons. For the exponential
+estimates and the closer comparisons, we give rational bounds that make
+the checks shorter. The script
+\texttt{verification/vu/verify\_vu\_random\_partners.py} in the earlier proof
+archive provides a separate arithmetic check.
+
+\subsection{Clusters, Partitions, and Deletions}
+
+With \(X=1-T\) and \(J=2(6+U)a_0\), the comparisons for \textbf{Section 4}
+are
+\[
+\begin{aligned}
+&0<a_0<0.02,\qquad 0<\eta<X<T<\kappa<1-w,\\
+&\frac{a_0}{T-\eta}<\eta,\quad \frac{a_0}{X-\eta}<\eta,\quad
+  \frac{1}{T-\eta}<U,\quad \frac{1}{X-\eta}<H,\\
+&1+\frac{2T-1}{X-\eta}<F,\quad 14+U+H<19,\quad
+  1-25a_0>T,\quad 2T>1+Ua_0,\\
+&J<T,\quad \frac{Fa_0}{T-J}<2T-1,\quad
+  \frac{3(1+Ua_0)}{4}<1-w,\quad U+\frac{w}{\kappa a_0}<P,\\
+&0<\delta<u<X<E<1,\quad E-X\le u,\quad 2u\le E.
+\end{aligned}
+\]
+For \(A_0\) in (4.2), substitution gives
+\[
+A_0>0.0398878,\qquad \frac{Pa_0}{A_0}<0.150716<0.151<\gamma.
+\]
+The medium-weight and temporary-option bounds use
+\(\nu=1.003Fa_0=0.00294738571\) and \(\theta=\frac{4\nu}{M}\). At the
+endpoint \(\frac{M}{4}\) of the small-weight tail estimate, the comparison
+\[
+\frac{\theta^3}{\frac{M}{4}}<\frac{\nu}{\frac{3M^2}{16}}
+\]
+is equivalent to \(3\theta^2<1\) by the definition of \(\theta\).
+We have \(\theta<0.015<\frac{1}{3}\). The denominators in (5.1) follow from
+\[
+B(M-B)=0.1208395757<\frac{3M^2}{16}
+=0.123146358075<W(M-W)=0.154553868.
+\]
+In particular, \(\rho_p<0.024391\) and \(\rho_1<0.023935\).
+The remaining comparisons for these estimates are
+\[
+\begin{aligned}
+&\frac{1}{\kappa}<1.003,\quad \nu<t,\quad
+  0<b<W<B<M<1,\quad \frac{M}{4}<T,\\
+&\frac{1}{2\kappa}<0.501,\qquad 0.501+\rho_1<0.525,\qquad
+  (0.501+\rho_1)\bigl(\delta+u+\gamma(X-u)\bigr)<0.082.
+\end{aligned}
+\]
+
+\subsection{Witness Retention and Counts}
+
+Use \(\ell=\frac{Fa_0}{b}+2Pa_0\), \(g=\ell+3.87a_0\),
+\(A_1=\frac{Fa_0}{Wb}\), \(n_S=1-0.01-a_0\), \(x=\frac{1}{\kappa-g}\),
+and \(c'=\frac{Bx}{2}\). The bounds used below are
+\[
+\ell<0.039,\qquad 0<g<0.05<T,\qquad
+ A_1<0.0531,\qquad x<1.0537,\qquad 0.32<c'<0.3232.
+\]
+To check the uniqueness bound at low occupancy, Taylor's theorem at zero
+through degree seven gives
+\(e^{-1}>\sum_{j=0}^7\frac{(-1)^j}{j!}=\frac{103}{280}>0.36785\).
+At \(z=0.0537\), the cubic Taylor lower bound gives
+\(e^{-z}>1-z+\frac{z^2}{2}-\frac{z^3}{6}>0.9477\),
+using \(\frac{z^2}{2}>0.00144\) and \(\frac{z^3}{6}<0.00003\).
+Therefore \(e^{-x}>0.36785\cdot0.9477=0.348611445>0.3486\).
+Also \((1-\frac{T}{\kappa})(1-\frac{X}{\kappa})>0.2494\)
+and \(1-\frac{X}{\kappa}>0.502\).
+
+For the fair-coin estimates, we use the bound
+\[
+\log 2=2\int_0^{\frac{1}{3}}\frac{dt}{1-t^2}
+<2\int_0^{\frac{1}{3}}\left(1+\frac98t^2\right)\,dt
+=\frac{25}{36}.
+\]
+Indeed, \(\frac{1}{1-t^2}\le 1+\frac98t^2\) on the interval,
+with strict inequality in its interior. Write \(\alpha=n+r\),
+where \(n=\lfloor\alpha\rfloor\) and \(0<r<1\), and put \(z=\frac{25r}{36}\).
+In the series for \(e^z\), the ratio of successive terms from degree two
+onward is at most \(\frac{z}{3}\). Thus
+\[
+2^\alpha<2^n\left(1+z+\frac{z^2}{2(1-\frac{z}{3})}\right).
+\]
+Each exponent in the first column is below the displayed \(\alpha\).
+Substitution in this last bound gives the fraction in the third column,
+which is less than the desired upper bound in the fourth.
+\[
+\renewcommand{\arraystretch}{1.5}
+\begin{array}{crcr}
+\text{Exponent}&\alpha&\text{Rational bound}&\text{Upper bound}\\
+\frac{B}{\kappa-T}+\frac{X}{\kappa-X}
+  &2.227&\frac{13800649}{2946960}&4.684\\
+\frac{E}{\kappa-T}
+  &1.027&\frac{17281}{8480}&2.04\\
+\frac{1+b}{\kappa-0.02}
+  &1.134&\frac{3307849}{1506960}&2.196\\
+\frac{1+b}{\kappa-X}
+  &2.211&\frac{13701481}{2958480}&4.64\\
+\frac{1}{\kappa}
+  &1.01&\frac{124993}{62064}&3
+\end{array}
+\]
+
+Let \(c_{SS},c_{DS}\) be as in (5.2) and put
+\(c_L=\frac{0.2494}{4.684}-(1+b)\rho_p\). To bound the two packed products
+in (5.2), we use \(x<1.0537\) and \(\frac{(1+E)x}{2}<0.79207\).
+Increasing the mass bound or the bound on an individual entry can only
+decrease \(\Pi\), since it enlarges the family of products over which we
+minimize. With \(c'<0.3232\) we obtain
+\[
+\begin{aligned}
+&\Pi(x,c')\ge(0.6768)^3\cdot0.9159>0.28394,\\
+&\Pi\left(\frac{(1+E)x}{2},c'\right)
+  \ge(0.6768)^2\cdot0.85433>0.39133.
+\end{aligned}
+\]
+Using \(\rho_p<0.024391\) now gives
+\[
+c_{SS}>0.05019,\qquad c_{DS}>0.09974,\qquad c_L>0.02617.
+\]
+For both packed products, the ratio of the mass bound to \(c'\) exceeds
+two, since \(2>2B\) and \(1+E>2B\). Thus both products contain at least two
+full factors \(1-c'<0.68\), which gives
+\(c_{SS},c_{DS}<0.3486(0.68)^2<0.3089\).
+Also \(c_L<\frac{0.2494}{4.684}<0.06\). The comparisons for double atoms,
+the dense-root cuts and the contribution of colors outside a list are
+\[
+\begin{aligned}
+&Ex<1,\qquad
+  \frac{0.3486}{2}-E\rho_1>0.16,\qquad
+  \frac{0.2494}{2.04}-E\rho_1>c_*,\\
+&\frac{1-\frac{0.02}{\kappa}}{2.196}-(1+b)\rho_p>0.3089,\qquad
+  \frac{0.502}{4.64}-(1+b)\rho_p>0.08,\\
+&\kappa\left(\frac13-\rho_1\right)>0.3089.
+\end{aligned}
+\]
+
+For the sparse-root counts, first check
+\[
+\begin{aligned}
+&1-a_0-g-E-A_1>0.38,\qquad 0.01+a_0<0.014,\qquad
+  2(g+0.014)<B,\\
+&n_S>E+A_1,\qquad \frac{0.01+a_0}{2(n_S-X)}<0.014.
+\end{aligned}
+\]
+The bounds on \(g\) and \(A_1\) give
+\[
+\Gamma_0=\frac{2A_1}{1-\frac{2(g+0.014)}{B}}<0.135,\qquad
+\Theta=1-\frac{X+A_1}{n_S-E+X}>0.4391.
+\]
+Consequently the contributions from the two types of missing edges in
+the sparse-root count satisfy
+\[
+\begin{aligned}
+&(1-\Gamma_0)c_{SS}>0.865\cdot0.05019>2c_*,\\
+&\frac{\min\{\Theta c_{DS},0.08\}}{1.014}
+  >\frac{0.4391\cdot0.09974}{1.014}>2c_*.
+\end{aligned}
+\]
+The case with at least \(0.0019D^2\) safe pairs uses
+\(0.0019c_{SS}>0.0019\cdot0.05019>c_*a_0\).
+For the cut in (5.4), \(g-\ell=3.87a_0\) and \(g<0.05\) give
+\(\frac{(g-\ell)(1-g)}{2}>1.83825a_0\).
+The other endpoint exceeds \(\frac{(0.5-0.039)0.49}{2}>1.83825a_0\).
+The coefficient of \(a_0D^2\) in the resulting saving exceeds
+\[
+(1.83825-1.0133)\cdot0.02617=0.0215889415>0.02158=c_*.
+\]
+
+For the dense-root counts, put
+\(f(r)=r\min\{X-r-\ell,\frac{1-E-r-\ell}{2}\}\).
+Here \(0<\delta<0.02<0.1<X\). Substituting \(\ell<0.039\) gives the bounds
+\[
+f(\delta)>0.228\delta,\qquad
+ f(0.02)>0.21\cdot0.02,\qquad f(0.1)>0.17\cdot0.1.
+\]
+At the closest endpoint, the bound gives
+\(0.3089\cdot0.228\delta=0.0000626115588>0.000062582=c_*a_0\).
+The other two lower bounds already exceed \(c_*a_0\) after multiplication
+by \(0.08\). For \(r>0.1\), use \(0.08[0.05(T-\ell)-Fa_0]>c_*a_0\).
+The expected witness coefficient is
+\(\kappa^4c_*a_0>0.000062332>0.0000623\), leaving strict slack for
+the prescribed count \(K_*=\lceil0.0000623D\rceil\).
+
+\subsection{Repair and Greedy Extension}
+
+The rarity cutoff, paired-row count, and three temporary-row budgets use
+the comparisons
+\[
+\begin{aligned}
+&w<\beta,\qquad 1-\frac{1-\beta}{1-w}>0.99\beta,\qquad
+  \frac{\delta}{\kappa}<0.01,\qquad
+  \frac{1+Ua_0}{1-w}<1.007,\qquad \frac{2P(1.007)}{\kappa}<4.19,\\
+&0.525(F+4.19\delta)+0.02<0.56,\qquad
+  2(0.525)F+0.02<1.09,\qquad 0.525F+0.02<0.56.
+\end{aligned}
+\]
+The inverse-candidate-set estimates in (5.6) and the partner count in (5.7)
+use
+\[
+\begin{aligned}
+&\frac{0.525}{\kappa(0.99)^2}<0.54,\qquad
+  0.54F+0.02<0.575,\qquad 0.54<0.56,\\
+&1-(H+5U+4.19+0.56)a_0-2w-M-t-\beta-2h-2\delta>s.
+\end{aligned}
+\]
+For \(m=0.56a_0\), \(\xi=0.082\), and \(\mu_{\mathrm p}=\frac{1.005Fa_0}{s}\),
+the constant part of the bound for a direct repair is
+\[
+w_C+L_{\mathrm{ext}}\delta+\frac{(1+\xi)\delta}{s}
+ <0.2245492+0.0000596+0.0080697<0.232679.
+\]
+For (5.8), separate the three terms in the first numerator. The five
+resulting terms are bounded, in order, by the five decimals in the sum
+below.
+\[
+\begin{aligned}
+&\frac{m+4\xi\delta+(1+\xi)\mu_{\mathrm p}}{s}
+ +\frac{2\delta m}{s^2}+L_{\mathrm{ext}}\mu_{\mathrm p}\\
+&\quad<0.0136242+0.0024463+0.2248935+0.0002033+0.0016610<0.242829.
+\end{aligned}
+\]
+Both are below \(q_0(1-q_0)=0.2436\) for \(q_0=0.58\). Finally the
+witness-loss threshold and the two greedy-extension cases use
+\[
+\begin{aligned}
+&\frac{2m}{q_0s}<0.05=0.052-0.002,\qquad
+  h-1.09a_0-\delta=0.000070>0,\\
+&0.948(0.0000623)=0.0000590604>w.
+\end{aligned}
+\]
+
+\clearpage
+\section*{Acknowledgement}
+
+This research was supported in part by the Youth Student Fundamental
+Research Funds of Shandong University.
+
+\section*{Declaration on the Use of Generative AI}
+
+We used ChatGPT to assist with the exploration of some proof strategies and
+calculations and with auxiliary tasks, including improving the organization
+and clarity of the manuscript and addressing some possible inconsistencies
+or gaps.
+
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{HdJdVK22}
+
+\bibitem[BDMW25]{BDMW25}
+Peter Bradshaw, Abhishek Dhawan, Abhishek Methuku, and Michael C. Wigal.
+\newblock Toward Vu's conjecture, 2025. arXiv:2508.16818, version 2.
+
+\bibitem[BE19]{BE19}
+Étienne Bamas and Louis Esperet.
+\newblock Distributed coloring of graphs with an optimal number of colors.
+In \emph{36th International Symposium on Theoretical Aspects of Computer
+Science}, volume 126 of \emph{Leibniz International Proceedings in
+Informatics}, pages 10:1--10:15, 2019.
+
+\bibitem[EL75]{EL75}
+Paul Erdős and László Lovász.
+\newblock Problems and results on 3-chromatic hypergraphs and some related
+questions. In \emph{Infinite and finite sets, Vol. II}, volume 10 of
+\emph{Colloquia Mathematica Societatis János Bolyai}, pages 609--627.
+North-Holland, 1975.
+
+\bibitem[Fre75]{Fre75}
+David A. Freedman.
+\newblock On tail probabilities for martingales.
+\emph{The Annals of Probability}, 3(1):100--118, 1975.
+
+\bibitem[HdJdVK22]{HdJdVK22}
+Eoin Hurley, Rémi de Joannis de Verclos, and Ross J. Kang.
+\newblock An improved procedure for colouring graphs of bounded local
+density. \emph{Advances in Combinatorics}, 2022(7):\mbox{1--33}, 2022.
+
+\bibitem[Kah96]{Kah96}
+Jeff Kahn.
+\newblock Asymptotically good list-colorings.
+\emph{Journal of Combinatorial Theory, Series A}, 73(1):1--59, 1996.
+
+\bibitem[McD89]{McD89}
+Colin McDiarmid.
+\newblock On the method of bounded differences.
+In J. Siemons, editor, \emph{Surveys in Combinatorics, 1989}, volume 141
+of \emph{London Mathematical Society Lecture Note Series}, pages 148--188.
+Cambridge University Press, 1989.
+
+\bibitem[Vu02]{Vu02}
+Van H. Vu.
+\newblock A general upper bound on the list chromatic number of locally
+sparse graphs. \emph{Combinatorics, Probability and Computing},
+11(1):103--111, 2002.
+
+\end{thebibliography}
+\end{document}
